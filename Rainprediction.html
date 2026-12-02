@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mis Proyectos - 4&nbsp; Predicción de lluvia en Australia</title>
+<title>Predicción de lluvia en Australia | Miguel Cubero Gómez</title>
+<meta name="description" content="Predecir si lloverá al día siguiente a partir de observaciones de estaciones meteorológicas australianas.">
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -46,8 +47,6 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -55,7 +54,6 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <link href="./zumonaranjas.html" rel="next">
 <link href="./clusters.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
@@ -65,14 +63,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
-  "type": "textbox",
+  "type": "overlay",
   "limit": 20,
   "language": {
     "search-no-results-text": "Sin resultados",
+    "search-matching-document-text": "documento encontrado",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar enlace de búsqueda",
     "search-hide-matches-text": "Ocultar coincidencias adicionales",
@@ -85,156 +84,96 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
+<link rel="stylesheet" href="./assets/portfolio.css">
+<link rel="stylesheet" href="./assets/estudios.css">
+<script src="./assets/estudios-busqueda.js" defer></script>
 </head>
 
-<body class="nav-sidebar floating">
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Rainprediction.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Predicción de lluvia en Australia</span></a></li></ol></nav>
-      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-      </a>
-      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
+<body class="estudio-page">
+<a class="skip-link" href="#quarto-document-content">Saltar al contenido</a>
+<header id="quarto-header" class="site-header estudio-header">
+  <a class="site-brand" href="./index.html">
+    <span class="site-brand-mark" aria-hidden="true"></span>
+    Miguel Cubero Gómez
+  </a>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a href="./index.html">Inicio</a>
+    <a href="./inferencia.html">Inferencia variacional</a>
+    <a href="./ritmos.html">Ritmos circadianos</a>
   </nav>
+  <div id="quarto-search" role="search" aria-label="Buscar en el portafolio"></div>
 </header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">Mis Proyectos</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Prólogo</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Análisis Exploratorio de Datos</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./clusters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Diversos tipos de clusterización</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./Rainprediction.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Predicción de lluvia en Australia</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./zumonaranjas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validación cruzada en diversos modelos</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./TFG.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">TFG</span></span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Tabla de contenidos</h2>
-   
+<div id="quarto-search-results"></div>
+
+<div id="quarto-content">
+<main class="site-main estudio-main content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="estudio-intro">
+  <p class="eyebrow">Meteorología · Clasificación</p>
+  <h1 class="title">Predicción de lluvia en Australia</h1>
+  <p class="estudio-lede">Predecir si lloverá al día siguiente a partir de observaciones de estaciones meteorológicas australianas.</p>
+</header>
+
+<section class="portfolio-summary estudio-summary" aria-labelledby="resumen-portfolio-rain">
+  <h2 id="resumen-portfolio-rain" class="anchored">Resumen del proyecto</h2>
+  <dl>
+    <dt>Datos</dt>
+    <dd>WeatherAUS reúne 145.460 registros de 49 estaciones entre 2007 y 2017. El Bureau of Meteorology recogió las observaciones y Graham Williams las compiló para Rattle. <a href="https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package">Copia publicada por Joe Young en Kaggle</a>.</dd>
+    <dt>Métodos</dt>
+    <dd>Análisis de ausencias, selección de atributos y agrupamiento de estaciones. La evaluación compara un árbol inicial, un bosque aleatorio y una regresión logística.</dd>
+    <dt>Resultados</dt>
+    <dd>El informe final elige la regresión logística. Las tablas de prueba registran áreas ROC de 0,732 para la regresión y de 0,717 para el bosque aleatorio, calculadas con las etiquetas predichas.</dd>
+  </dl>
+</section>
+
+<nav class="estudio-quick" aria-label="Accesos dentro del estudio">
   <ul>
-  <li><a href="#resumen-ejecutivo." id="toc-resumen-ejecutivo." class="nav-link active" data-scroll-target="#resumen-ejecutivo."><span class="header-section-number">4.1</span> Resumen ejecutivo.</a></li>
-  <li><a href="#introducción" id="toc-introducción" class="nav-link" data-scroll-target="#introducción"><span class="header-section-number">4.2</span> Introducción</a></li>
-  <li><a href="#descripción-del-conjunto-de-datos" id="toc-descripción-del-conjunto-de-datos" class="nav-link" data-scroll-target="#descripción-del-conjunto-de-datos"><span class="header-section-number">4.3</span> Descripción del conjunto de datos</a>
-  <ul class="collapse">
-  <li><a href="#análisis-general-del-conjunto-de-datos." id="toc-análisis-general-del-conjunto-de-datos." class="nav-link" data-scroll-target="#análisis-general-del-conjunto-de-datos."><span class="header-section-number">4.3.1</span> Análisis general del conjunto de datos.</a></li>
-  <li><a href="#análisis-de-las-variables-categóricas" id="toc-análisis-de-las-variables-categóricas" class="nav-link" data-scroll-target="#análisis-de-las-variables-categóricas"><span class="header-section-number">4.3.2</span> Análisis de las variables categóricas</a></li>
-  <li><a href="#análisis-de-las-variables-numéricas" id="toc-análisis-de-las-variables-numéricas" class="nav-link" data-scroll-target="#análisis-de-las-variables-numéricas"><span class="header-section-number">4.3.3</span> Análisis de las variables numéricas</a></li>
-  <li><a href="#correlaciones-entre-las-variables-numéricas" id="toc-correlaciones-entre-las-variables-numéricas" class="nav-link" data-scroll-target="#correlaciones-entre-las-variables-numéricas"><span class="header-section-number">4.3.4</span> Correlaciones entre las variables numéricas</a></li>
-  <li><a href="#análisis-de-las-precipitaciones-a-lo-largo-del-año" id="toc-análisis-de-las-precipitaciones-a-lo-largo-del-año" class="nav-link" data-scroll-target="#análisis-de-las-precipitaciones-a-lo-largo-del-año"><span class="header-section-number">4.3.5</span> Análisis de las precipitaciones a lo largo del año</a></li>
-  </ul></li>
-  <li><a href="#conclusiones-entrega-1" id="toc-conclusiones-entrega-1" class="nav-link" data-scroll-target="#conclusiones-entrega-1"><span class="header-section-number">4.4</span> Conclusiones Entrega 1</a></li>
-  <li><a href="#limpieza-selección-transformación-y-creación-de-un-primer-modelo" id="toc-limpieza-selección-transformación-y-creación-de-un-primer-modelo" class="nav-link" data-scroll-target="#limpieza-selección-transformación-y-creación-de-un-primer-modelo"><span class="header-section-number">4.5</span> Limpieza, selección, transformación y creación de un primer modelo</a>
-  <ul class="collapse">
-  <li><a href="#consideraciones-previas" id="toc-consideraciones-previas" class="nav-link" data-scroll-target="#consideraciones-previas"><span class="header-section-number">4.5.1</span> Consideraciones previas</a></li>
-  <li><a href="#conjuntos-de-entrenamiento-y-prueba" id="toc-conjuntos-de-entrenamiento-y-prueba" class="nav-link" data-scroll-target="#conjuntos-de-entrenamiento-y-prueba"><span class="header-section-number">4.5.2</span> Conjuntos de entrenamiento y prueba</a></li>
-  <li><a href="#limpieza-de-datos" id="toc-limpieza-de-datos" class="nav-link" data-scroll-target="#limpieza-de-datos"><span class="header-section-number">4.5.3</span> Limpieza de datos</a></li>
-  <li><a href="#selección-atributos" id="toc-selección-atributos" class="nav-link" data-scroll-target="#selección-atributos"><span class="header-section-number">4.5.4</span> Selección atributos</a></li>
-  <li><a href="#transformación-de-datos" id="toc-transformación-de-datos" class="nav-link" data-scroll-target="#transformación-de-datos"><span class="header-section-number">4.5.5</span> Transformación de datos</a></li>
-  <li><a href="#evaluación-del-modelo" id="toc-evaluación-del-modelo" class="nav-link" data-scroll-target="#evaluación-del-modelo"><span class="header-section-number">4.5.6</span> Evaluación del modelo</a></li>
-  </ul></li>
-  <li><a href="#creación-selección-y-evaluación-de-modelos" id="toc-creación-selección-y-evaluación-de-modelos" class="nav-link" data-scroll-target="#creación-selección-y-evaluación-de-modelos"><span class="header-section-number">4.6</span> Creación, selección y evaluación de modelos</a>
-  <ul class="collapse">
-  <li><a href="#clusterización" id="toc-clusterización" class="nav-link" data-scroll-target="#clusterización"><span class="header-section-number">4.6.1</span> Clusterización</a></li>
-  <li><a href="#primer-modelo" id="toc-primer-modelo" class="nav-link" data-scroll-target="#primer-modelo"><span class="header-section-number">4.6.2</span> Primer modelo</a></li>
-  <li><a href="#segundo-modelo" id="toc-segundo-modelo" class="nav-link" data-scroll-target="#segundo-modelo"><span class="header-section-number">4.6.3</span> Segundo modelo</a></li>
-  </ul></li>
-  <li><a href="#conclusiones-entrega-3" id="toc-conclusiones-entrega-3" class="nav-link" data-scroll-target="#conclusiones-entrega-3"><span class="header-section-number">4.7</span> Conclusiones entrega 3</a></li>
-  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">4.8</span> Referencias</a></li>
+    <li><a href="#descripción-del-conjunto-de-datos">Exploración de los datos</a></li>
+    <li><a href="#limpieza-selección-transformación-y-creación-de-un-primer-modelo">Preparación y primer modelo</a></li>
+    <li><a href="#creación-selección-y-evaluación-de-modelos">Comparación de modelos</a></li>
+    <li><a href="#conclusiones-entrega-3">Conclusiones</a></li>
   </ul>
 </nav>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
+<details class="estudio-index" id="quarto-margin-sidebar">
+  <summary>Índice completo del estudio</summary>
+<nav id="TOC" aria-labelledby="toc-title">
+    <h2 id="toc-title" class="visually-hidden">Secciones del estudio</h2>
+   
+  <ul>
+  <li><a href="#resumen-ejecutivo." id="toc-resumen-ejecutivo."><span class="header-section-number">4.1</span> Resumen ejecutivo.</a></li>
+  <li><a href="#introducción" id="toc-introducción"><span class="header-section-number">4.2</span> Introducción</a></li>
+  <li><a href="#descripción-del-conjunto-de-datos" id="toc-descripción-del-conjunto-de-datos"><span class="header-section-number">4.3</span> Descripción del conjunto de datos</a>
+  <ul>
+  <li><a href="#análisis-general-del-conjunto-de-datos." id="toc-análisis-general-del-conjunto-de-datos."><span class="header-section-number">4.3.1</span> Análisis general del conjunto de datos.</a></li>
+  <li><a href="#análisis-de-las-variables-categóricas" id="toc-análisis-de-las-variables-categóricas"><span class="header-section-number">4.3.2</span> Análisis de las variables categóricas</a></li>
+  <li><a href="#análisis-de-las-variables-numéricas" id="toc-análisis-de-las-variables-numéricas"><span class="header-section-number">4.3.3</span> Análisis de las variables numéricas</a></li>
+  <li><a href="#correlaciones-entre-las-variables-numéricas" id="toc-correlaciones-entre-las-variables-numéricas"><span class="header-section-number">4.3.4</span> Correlaciones entre las variables numéricas</a></li>
+  <li><a href="#análisis-de-las-precipitaciones-a-lo-largo-del-año" id="toc-análisis-de-las-precipitaciones-a-lo-largo-del-año"><span class="header-section-number">4.3.5</span> Análisis de las precipitaciones a lo largo del año</a></li>
+  </ul></li>
+  <li><a href="#conclusiones-entrega-1" id="toc-conclusiones-entrega-1"><span class="header-section-number">4.4</span> Conclusiones Entrega 1</a></li>
+  <li><a href="#limpieza-selección-transformación-y-creación-de-un-primer-modelo" id="toc-limpieza-selección-transformación-y-creación-de-un-primer-modelo"><span class="header-section-number">4.5</span> Limpieza, selección, transformación y creación de un primer modelo</a>
+  <ul>
+  <li><a href="#consideraciones-previas" id="toc-consideraciones-previas"><span class="header-section-number">4.5.1</span> Consideraciones previas</a></li>
+  <li><a href="#conjuntos-de-entrenamiento-y-prueba" id="toc-conjuntos-de-entrenamiento-y-prueba"><span class="header-section-number">4.5.2</span> Conjuntos de entrenamiento y prueba</a></li>
+  <li><a href="#limpieza-de-datos" id="toc-limpieza-de-datos"><span class="header-section-number">4.5.3</span> Limpieza de datos</a></li>
+  <li><a href="#selección-atributos" id="toc-selección-atributos"><span class="header-section-number">4.5.4</span> Selección atributos</a></li>
+  <li><a href="#transformación-de-datos" id="toc-transformación-de-datos"><span class="header-section-number">4.5.5</span> Transformación de datos</a></li>
+  <li><a href="#evaluación-del-modelo" id="toc-evaluación-del-modelo"><span class="header-section-number">4.5.6</span> Evaluación del modelo</a></li>
+  </ul></li>
+  <li><a href="#creación-selección-y-evaluación-de-modelos" id="toc-creación-selección-y-evaluación-de-modelos"><span class="header-section-number">4.6</span> Creación, selección y evaluación de modelos</a>
+  <ul>
+  <li><a href="#clusterización" id="toc-clusterización"><span class="header-section-number">4.6.1</span> Clusterización</a></li>
+  <li><a href="#primer-modelo" id="toc-primer-modelo"><span class="header-section-number">4.6.2</span> Primer modelo</a></li>
+  <li><a href="#segundo-modelo" id="toc-segundo-modelo"><span class="header-section-number">4.6.3</span> Segundo modelo</a></li>
+  </ul></li>
+  <li><a href="#conclusiones-entrega-3" id="toc-conclusiones-entrega-3"><span class="header-section-number">4.7</span> Conclusiones entrega 3</a></li>
+  <li><a href="#referencias" id="toc-referencias"><span class="header-section-number">4.8</span> Referencias</a></li>
+  </ul>
+</nav>
+</details>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Predicción de lluvia en Australia</span></h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-</header>
-
-<section class="portfolio-summary" aria-labelledby="resumen-portfolio-rain">
-<h2 id="resumen-portfolio-rain" class="anchored">Resumen del proyecto</h2>
-<dl>
-<dt>Objetivo</dt>
-<dd>Predecir si lloverá al día siguiente en distintas estaciones meteorológicas de Australia.</dd>
-<dt>Datos</dt>
-<dd>WeatherAUS, 145.460 registros, 49 estaciones y variables meteorológicas entre 2007 y 2017.</dd>
-<dt>Técnicas</dt>
-<dd>EDA, tratamiento de valores ausentes, selección de atributos, clustering geográfico, árboles de decisión, Random Forest y regresión logística.</dd>
-<dt>Resultado</dt>
-<dd>Random Forest mejora claramente al modelo inicial y ofrece el mejor rendimiento de las alternativas comparadas.</dd>
-<dt>Mejora futura</dt>
-<dd>Incorporar variables temporales y espaciales más ricas, como evolución de presión o información de estaciones vecinas.</dd>
-</dl>
-</section>
+<!-- Desarrollo y salidas del estudio original. Guía de mantenimiento en fuentes/README.md. -->
 
 <section id="resumen-ejecutivo." class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="resumen-ejecutivo."><span class="header-section-number">4.1</span> Resumen ejecutivo.</h2>
@@ -261,7 +200,9 @@ ul.task-list li input[type="checkbox"] {
 </ol></li>
 <li><p><strong>Número de instancias:</strong> 145460</p></li>
 <li><p><strong>Información de los atributos:</strong> En el conjunto de datos aparece la fecha de las mediciones, las estaciones a considerar, dadas por el atributo Location, y otros 20 atributos que se pueden utilizar para predecir el valor del atributo RainTomorrow.</p>
+<div class="estudio-table-wrap" role="region" aria-label="Diccionario de variables meteorológicas" tabindex="0">
 <table class="table">
+<caption>Diccionario de variables meteorológicas</caption>
 <colgroup>
 <col style="width: 22%">
 <col style="width: 22%">
@@ -270,10 +211,10 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Nombre</th>
-<th>Tipo de dato</th>
-<th>Unidad de medida</th>
-<th>Descripción</th>
+<th scope="col">Nombre</th>
+<th scope="col">Tipo de dato</th>
+<th scope="col">Unidad de medida</th>
+<th scope="col">Descripción</th>
 </tr>
 </thead>
 <tbody>
@@ -416,7 +357,8 @@ ul.task-list li input[type="checkbox"] {
 <td>¿llovió al día siguiente?</td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 </ol>
 <p>En particular, los atributos RainToday y RainTomorrow se comportan de manera binaria (Yes/No) considerando que Yes aparece solo si de 9am a 9pm se registró más de 1 mm de precipitación.</p>
 <p>Cantidad de atributos por tipo:</p>
@@ -425,12 +367,14 @@ ul.task-list li input[type="checkbox"] {
 - 23 atributos en total.</code></pre>
 <ol start="6" type="1">
 <li><p><strong>Distribución de clases:</strong></p>
+<div class="estudio-table-wrap" role="region" aria-label="Distribución de los valores de RainTomorrow" tabindex="0">
 <table class="table">
+<caption>Distribución de los valores de RainTomorrow</caption>
 <thead>
 <tr class="header">
-<th>Clases</th>
-<th>Recuento</th>
-<th>Porcentaje(%)</th>
+<th scope="col">Clases</th>
+<th scope="col">Recuento</th>
+<th scope="col">Porcentaje(%)</th>
 </tr>
 </thead>
 <tbody>
@@ -451,6 +395,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>Numero de clases: 3</p></li>
 </ol>
 </section>
@@ -469,22 +414,22 @@ ul.task-list li input[type="checkbox"] {
 <h4 data-number="4.3.1.1" class="anchored" data-anchor-id="figuras"><span class="header-section-number">4.3.1.1</span> Figuras</h4>
 <p>Las siguientes figuras muestran información relevante sobre las estaciones y climas en Australia.</p>
 <div id="fig:ubicacion-estaciones" class="quarto-figure quarto-figure-center anchored">
-<figure class="figure">
-<p><img src="imagenes/EstacionesAustralia.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 1. Ubicación de las estaciones</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/EstacionesAustralia.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/EstacionesAustralia.png" class="img-fluid figure-img" width="1300" height="1286" alt="Mapa de Australia con estaciones señaladas por cruces. La mayor concentración se encuentra en el sureste." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 1. Ubicación de las estaciones meteorológicas del conjunto WeatherAUS.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/ClimasAustralia.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 2. Distintos climas en Australia</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/ClimasAustralia.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/ClimasAustralia.png" class="img-fluid figure-img" width="1000" height="905" alt="Mapa de las principales zonas climáticas. El centro es mayoritariamente desértico y el norte, tropical o ecuatorial." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 2. Zonas climáticas donde se distribuyen las estaciones.</figcaption>
 </figure>
 </div>
 <p>En la figura 1 podemos observar como el mayor número de estaciones se encuentra en la zona sureste del mapa. Esto se debe a que es la zona más poblada de Australia, donde se encuentran las grandes ciudades como Sydney o Melbourne. Una pregunta lógica tras ver las ubicaciones de la estaciones es pensar en si será mejor tratar las estaciones aisladas como independientes de las demás y estudiarlas a parte. Debido al gran tamaño de Australia podemos pensar en si realmente influye el tiempo al este con el tiempo al oeste. En la Sección <em>Análisis de las precipitaciones a lo largo del año</em> estudiaremos la lluvia en distintas estaciones para reforzar este pensamiento. A continuación analizaremos la figura 3 que representa el porcentaje de <em>missing values</em> de cada variable.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/PorcentajeNA.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 3. Histograma de las diferentes variables numéricas.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/PorcentajeNA.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/PorcentajeNA.png" class="img-fluid figure-img" width="992" height="594" alt="Gráfico de barras. La insolación, la evaporación y la nubosidad destacan por su proporción de valores ausentes." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 3. Porcentaje de datos ausentes por variable meteorológica.</figcaption>
 </figure>
 </div>
 <p>Las variables con mayor porcentaje de NA son <em>Sunshine</em>, <em>Evaporation</em>, <em>Cloud9am</em> y <em>Cloud3pm</em>. Esto se puede deber a que estas medidas solo se hayan tomado ciertos años o sean difíciles de medir como <em>Evaporation</em>. Las siguientes variables con mayor porcentaje son las relativas a la presión y la humedad pero en menor medida que las anteriores. Podemos pensar que se debe a una falta de herramientas o a problemas técnicos. Las demás variables tienen niveles relativamente bajos de NAs. Algo importante a destacar es que las variables <em>Date</em> y <em>Location</em> no tienen datos faltantes en todo el conjunto, esto nos ahorrará problemas más adelante.</p>
@@ -495,12 +440,14 @@ ul.task-list li input[type="checkbox"] {
 <p>Las tablas que se presentan a continuación representan el recuento total de cada valor de las variables <em>WindGustDir</em>, <em>WindDir9am</em>, <em>WindDir3pm</em>, <em>RainToday</em> y <em>RainTomorrow</em>. Usando las tablas podemos ver la frecuencia de cada uno de los <em>valores</em> y, por ende, saber la que aparece con mayor frecuencia. También aparece el recuento de los NAs de cada variable.</p>
 <section id="tabla-1.-windgustdir" class="level4" data-number="4.3.2.1">
 <h4 data-number="4.3.2.1" class="anchored" data-anchor-id="tabla-1.-windgustdir"><span class="header-section-number">4.3.2.1</span> Tabla 1. WindGustDir</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Frecuencias de la dirección de la racha máxima" tabindex="0">
 <table class="table">
+<caption>Frecuencias de la dirección de la racha máxima</caption>
 <thead>
 <tr class="header">
-<th>WindGustDir</th>
-<th>count</th>
-<th>percentage</th>
+<th scope="col">WindGustDir</th>
+<th scope="col">count</th>
+<th scope="col">percentage</th>
 </tr>
 </thead>
 <tbody>
@@ -591,15 +538,18 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="tabla-2.-winddir9am" class="level4" data-number="4.3.2.2">
 <h4 data-number="4.3.2.2" class="anchored" data-anchor-id="tabla-2.-winddir9am"><span class="header-section-number">4.3.2.2</span> Tabla 2. WindDir9am</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Frecuencias de la dirección del viento a las 9:00" tabindex="0">
 <table class="table">
+<caption>Frecuencias de la dirección del viento a las 9:00</caption>
 <thead>
 <tr class="header">
-<th>WindDir9am</th>
-<th>count</th>
-<th>percentage</th>
+<th scope="col">WindDir9am</th>
+<th scope="col">count</th>
+<th scope="col">percentage</th>
 </tr>
 </thead>
 <tbody>
@@ -690,15 +640,18 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="tabla-3.-winddir3pm" class="level4" data-number="4.3.2.3">
 <h4 data-number="4.3.2.3" class="anchored" data-anchor-id="tabla-3.-winddir3pm"><span class="header-section-number">4.3.2.3</span> Tabla 3. WindDir3pm</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Frecuencias de la dirección del viento a las 15:00" tabindex="0">
 <table class="table">
+<caption>Frecuencias de la dirección del viento a las 15:00</caption>
 <thead>
 <tr class="header">
-<th>WindDir3pm</th>
-<th>count</th>
-<th>percentage</th>
+<th scope="col">WindDir3pm</th>
+<th scope="col">count</th>
+<th scope="col">percentage</th>
 </tr>
 </thead>
 <tbody>
@@ -789,15 +742,18 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="tabla-4.-raintoday" class="level4" data-number="4.3.2.4">
 <h4 data-number="4.3.2.4" class="anchored" data-anchor-id="tabla-4.-raintoday"><span class="header-section-number">4.3.2.4</span> Tabla 4. RainToday</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Frecuencias de lluvia observada" tabindex="0">
 <table class="table">
+<caption>Frecuencias de lluvia observada</caption>
 <thead>
 <tr class="header">
-<th>RainToday</th>
-<th>count</th>
-<th>percentage</th>
+<th scope="col">RainToday</th>
+<th scope="col">count</th>
+<th scope="col">percentage</th>
 </tr>
 </thead>
 <tbody>
@@ -818,15 +774,18 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="tabla-5.-raintomorrow" class="level4" data-number="4.3.2.5">
 <h4 data-number="4.3.2.5" class="anchored" data-anchor-id="tabla-5.-raintomorrow"><span class="header-section-number">4.3.2.5</span> Tabla 5. RainTomorrow</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Frecuencias de lluvia al día siguiente" tabindex="0">
 <table class="table">
+<caption>Frecuencias de lluvia al día siguiente</caption>
 <thead>
 <tr class="header">
-<th>RainTomorrow</th>
-<th>count</th>
-<th>percentage</th>
+<th scope="col">RainTomorrow</th>
+<th scope="col">count</th>
+<th scope="col">percentage</th>
 </tr>
 </thead>
 <tbody>
@@ -847,17 +806,20 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>En las Tablas 1, 2 y 3 se presentan las frecuencias asociadas a diversas características del viento. La Tabla 1 refleja la dirección del viento más predominante, mientras que la Tabla 2 se enfoca en la dirección del viento a las 9 de la mañana, y la Tabla 3 analiza la dirección del viento a las 3 de la tarde. Es importante tener en cuenta que estas variables también exhiben una dependencia significativa de la estación climática. Por lo tanto, nuestras observaciones se expresan en un contexto general, ya que las direcciones predominantes del viento pueden variar en estaciones climáticas aisladas en comparación con aquellas observadas en diferentes ubicaciones.</p>
 <p>Las Tablas 4 y 5 nos indican lo desbalanceada que está la variable respuesta de este problema de clasificación. Es evidente que podríamos realizar predicciones considerando que no lloverá al día siguiente, logrando una tasa de acierto superior al 75 %. Es decir, acertaríamos en 3 de cada 4 ocasiones. Nuestro principal objetivo radica en lograr una clasificación precisa de las clases, y no tanto en minimizar el error general aparente.</p>
 <p>La siguiente tabla nos indica los valores distintos de las variables categóricas que no habíamos introducido en la entrega 1. Vemos que tenemos 49 estaciones de lluvia, 3436 fechas distintas, las direcciones de viento están divididas en 16 secciones, la variable que nos indica si ha llovido hoy o no y por último la clase que indica si lloverá mañana o no.</p>
 </section>
 <section id="tabla-6.-valores-distintos-para-variables-categóricas" class="level4" data-number="4.3.2.6">
 <h4 data-number="4.3.2.6" class="anchored" data-anchor-id="tabla-6.-valores-distintos-para-variables-categóricas"><span class="header-section-number">4.3.2.6</span> Tabla 6. Valores distintos para variables categóricas</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Valores de los atributos categóricos" tabindex="0">
 <table class="table">
+<caption>Valores de los atributos categóricos</caption>
 <thead>
 <tr class="header">
-<th>Variable</th>
-<th>Valores distintos</th>
+<th scope="col">Variable</th>
+<th scope="col">Valores distintos</th>
 </tr>
 </thead>
 <tbody>
@@ -891,19 +853,20 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>Si dividimos 3436 entre 365 obtenemos la cantidad de años que tenemos recogidos, casi 9 años y medio. También si multiplicamos 49 por 3436 obtenemos un valor mayor al del total de las instacias del conjunto de datos, esto nos dice que hay fechas en las que alguna estación no recogió valores.</p>
 <p>Las variables con respecto al viento vemos que tienen 16 valores distintos, esto quiere decir que el círculo está dividido en 16 y aparecen valores como NNW(nornoroeste)</p>
 </section>
 <section id="correlaciones-entre-las-variables-categóricas" class="level4" data-number="4.3.2.7">
 <h4 data-number="4.3.2.7" class="anchored" data-anchor-id="correlaciones-entre-las-variables-categóricas"><span class="header-section-number">4.3.2.7</span> Correlaciones entre las variables categóricas</h4>
-<p>Con el objetivo de estudiar la relación entre las variables categóricas hemos realizado varias pruebas <span class="math inline">\(\chi^2\)</span> que expondremos a continuación.</p>
-<p><strong>RainToday-RainTomorrow</strong>: Hemos enfrentado las variables que nos indican si ha llovido y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. Lo que sugiere que hay una fuerte asociación entre las variables. Es normal que ocurra esto, en general no llueve de manera aislada.</p>
-<p><strong>Date-RainTomorrow</strong>: Hemos enfrentado la fecha y la variable de respuesta y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. Esta fuerte asociación entre las variables se debe a que habrá días y meses en los que será más o menos frecuente la lluvia.</p>
-<p><strong>RainToday-Location</strong>: Hemos realizado la prueba usando las variables RainToday Location y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. Esta relación se debe a que dependiendo de la estación y el clima en concreto de la misma lloverá con mayor o con menor frecuencia.</p>
-<p><strong>WindGustDir-RainTomorrow</strong>: Hemos enfrentado las variables y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. Es un hecho conocido que el viento influye en la climatología, tanto su precedencia como en este caso su fuerza, por eso obtenemos esta fuerte relación.</p>
-<p><strong>WindDir9am-WindDir3pm</strong>: Hemos enfrentado las variables y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. Evidentemente el test nos indica que la dirección del viento a las 9 de la mañana está fuertemente relacionada con la dirección unas pocas horas después.</p>
-<p><strong>WindDir9am-WindGustDir</strong>: Hemos enfrentado las variables y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. El objetivo de esta prueba era confirmar lo que ya se conoce, la fuerte relación entre el viento más fuerte y el viento a las 9 de la mañana.</p>
-<p><strong>RainTomorrow-WindGustDir</strong>: Hemos enfrentado la variable respuesta y la variable “WindGustDir” y hemos obtenido un p-valor <span class="math inline">\(&lt;\)</span> 2.2e-16. Esta prueba nos indica que están fuertemente correladas. Parece lógico pensar que dependiendo de lo fuerte que el viento mueva las nubes lloverá o no.</p>
+<p>Con el objetivo de estudiar la relación entre las variables categóricas hemos realizado varias pruebas χ<sup>2</sup> que expondremos a continuación.</p>
+<p><strong>RainToday-RainTomorrow</strong>: Hemos enfrentado las variables que nos indican si ha llovido y hemos obtenido un p-valor &lt; 2.2e-16. Lo que sugiere que hay una fuerte asociación entre las variables. Es normal que ocurra esto, en general no llueve de manera aislada.</p>
+<p><strong>Date-RainTomorrow</strong>: Hemos enfrentado la fecha y la variable de respuesta y hemos obtenido un p-valor &lt; 2.2e-16. Esta fuerte asociación entre las variables se debe a que habrá días y meses en los que será más o menos frecuente la lluvia.</p>
+<p><strong>RainToday-Location</strong>: Hemos realizado la prueba usando las variables RainToday Location y hemos obtenido un p-valor &lt; 2.2e-16. Esta relación se debe a que dependiendo de la estación y el clima en concreto de la misma lloverá con mayor o con menor frecuencia.</p>
+<p><strong>WindGustDir-RainTomorrow</strong>: Hemos enfrentado las variables y hemos obtenido un p-valor &lt; 2.2e-16. Es un hecho conocido que el viento influye en la climatología, tanto su precedencia como en este caso su fuerza, por eso obtenemos esta fuerte relación.</p>
+<p><strong>WindDir9am-WindDir3pm</strong>: Hemos enfrentado las variables y hemos obtenido un p-valor &lt; 2.2e-16. Evidentemente el test nos indica que la dirección del viento a las 9 de la mañana está fuertemente relacionada con la dirección unas pocas horas después.</p>
+<p><strong>WindDir9am-WindGustDir</strong>: Hemos enfrentado las variables y hemos obtenido un p-valor &lt; 2.2e-16. El objetivo de esta prueba era confirmar lo que ya se conoce, la fuerte relación entre el viento más fuerte y el viento a las 9 de la mañana.</p>
+<p><strong>RainTomorrow-WindGustDir</strong>: Hemos enfrentado la variable respuesta y la variable “WindGustDir” y hemos obtenido un p-valor &lt; 2.2e-16. Esta prueba nos indica que están fuertemente correladas. Parece lógico pensar que dependiendo de lo fuerte que el viento mueva las nubes lloverá o no.</p>
 </section>
 </section>
 <section id="análisis-de-las-variables-numéricas" class="level3" data-number="4.3.3">
@@ -912,7 +875,9 @@ ul.task-list li input[type="checkbox"] {
 <p>La siguiente nos indica la moda, el porcentaje de NA de cada una de las variables numéricas y el rango de validez de las mismas.</p>
 <section id="tabla-7.-estadísticas-para-diferentes-campos" class="level4" data-number="4.3.3.1">
 <h4 data-number="4.3.3.1" class="anchored" data-anchor-id="tabla-7.-estadísticas-para-diferentes-campos"><span class="header-section-number">4.3.3.1</span> Tabla 7. Estadísticas para diferentes campos</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Estadísticos de los atributos numéricos" tabindex="0">
 <table class="table">
+<caption>Estadísticos de los atributos numéricos</caption>
 <colgroup>
 <col style="width: 16%">
 <col style="width: 16%">
@@ -923,12 +888,12 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Campo</th>
-<th>Valores Distintos</th>
-<th>Media</th>
-<th>Desviación Típica</th>
-<th>Mínimo</th>
-<th>Máximo</th>
+<th scope="col">Campo</th>
+<th scope="col">Valores Distintos</th>
+<th scope="col">Media</th>
+<th scope="col">Desviación Típica</th>
+<th scope="col">Mínimo</th>
+<th scope="col">Máximo</th>
 </tr>
 </thead>
 <tbody>
@@ -1062,16 +1027,19 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="tabla-8.-moda-porcentaje-de-na-y-rango-de-validez" class="level4" data-number="4.3.3.2">
 <h4 data-number="4.3.3.2" class="anchored" data-anchor-id="tabla-8.-moda-porcentaje-de-na-y-rango-de-validez"><span class="header-section-number">4.3.3.2</span> Tabla 8. Moda, Porcentaje de NA y Rango de Validez</h4>
+<div class="estudio-table-wrap" role="region" aria-label="Moda, valores ausentes y rango de validez" tabindex="0">
 <table class="table">
+<caption>Moda, valores ausentes y rango de validez</caption>
 <thead>
 <tr class="header">
-<th>Campo</th>
-<th>Moda</th>
-<th>Porcentaje de NA</th>
-<th>Rango de Validez</th>
+<th scope="col">Campo</th>
+<th scope="col">Moda</th>
+<th scope="col">Porcentaje de NA</th>
+<th scope="col">Rango de Validez</th>
 </tr>
 </thead>
 <tbody>
@@ -1161,12 +1129,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>En el análisis de los datos, hemos validado el rango de validez para variables como <em>Humidity</em> y <em>Cloud</em> según sus definiciones. En el caso de variables como <em>MinTemp</em> o <em>Pressure9am</em>, hemos considerado como rango de validez los mínimos y máximos globales registrados. Gracias al código de Scala, hemos verificado que ninguna variable está fuera de su rango de validez.</p>
 <p>Además, al observar la media y la desviación estándar de algunas variables, podemos considerar que los valores máximos podrían ser <em>outliers</em>. Por ejemplo, en las variables <em>Rainfall</em> y <em>Evaporation</em>, esto podría deberse a eventos extremos como tormentas. Asimismo, la alta variación de temperaturas se explica por la extensión de Australia y la ubicación de las distintas estaciones en diferentes climas.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/HistogramasVariablesNumericas.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 4. Histograma de las diferentes variables numéricas.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/HistogramasVariablesNumericas.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/HistogramasVariablesNumericas.png" class="img-fluid figure-img" width="949" height="789" alt="Cuadrícula de histogramas de temperatura, lluvia, evaporación, viento, humedad, presión y nubosidad." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 4. Distribución de las variables meteorológicas numéricas.</figcaption>
 </figure>
 </div>
 <p>Al estudiar los histogramas, podemos agrupar las variables según la distribución a la que se aproximan.</p>
@@ -1186,9 +1155,9 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="4.3.4" class="anchored" data-anchor-id="correlaciones-entre-las-variables-numéricas"><span class="header-section-number">4.3.4</span> Correlaciones entre las variables numéricas</h3>
 <p>A continuación vemos una matriz de correlaciones de las variables numéricas que estamos utilizando (figura 5). Nos fijaremos sobre todo en los valores extremos.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/MatrizCorrelaciones.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 5. Histograma de las diferentes variables numéricas.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/MatrizCorrelaciones.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/MatrizCorrelaciones.png" class="img-fluid figure-img" width="1041" height="858" alt="Mapa de calor con correlaciones especialmente altas entre mediciones de temperatura y entre mediciones de presión." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 5. Matriz de correlaciones de las variables numéricas.</figcaption>
 </figure>
 </div>
 <p>Podemos ver que las variables relacionadas con la temperatura están muy correladas entre sí y, en particular, la temperatura máxima está relacionada con la humedad y la presión. Así como las variables que nos aportan datos del viento. Por otro lado, la variable <em>Sunshine</em> está muy correlada con la cantidad de nubes <em>Cloud9am</em> y <em>Cloud3pm</em> y también con la humedad.</p>
@@ -1200,19 +1169,22 @@ ul.task-list li input[type="checkbox"] {
 <h3 data-number="4.3.5" class="anchored" data-anchor-id="análisis-de-las-precipitaciones-a-lo-largo-del-año"><span class="header-section-number">4.3.5</span> Análisis de las precipitaciones a lo largo del año</h3>
 <p>Se presenta el histograma de la cantidad de registros del conjunto de datos para cada fecha (figura 6).</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/RegPorFecha.jpeg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 6. Histograma de la cantidad de registros del conjunto de datos para cada fecha.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/RegPorFecha.jpeg" title="Ver el gráfico a tamaño completo"><img src="imagenes/RegPorFecha.jpeg" class="img-fluid figure-img" width="1175" height="720" alt="Barras del número de registros diarios. La cobertura aumenta al comienzo del período y luego permanece más estable." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 6. Cobertura por fecha de las observaciones meteorológicas.</figcaption>
 </figure>
 </div>
 <p>Hemos optado por realizar un análisis anual de las precipitaciones para determinar, por ejemplo, las probabilidades de precipitación según el mes del año. Aunque se podría afinar este análisis diariamente, se expondrán a continuación los desafíos que presenta esta aproximación en esta etapa del proyecto.</p>
 <p>El conjunto de datos abarca el período de 2007 a 2017, específicamente, desde el 1 de noviembre de 2007 hasta el 25 de junio de 2017. Esta franja temporal corresponde a un total de 3.525 días. Sin embargo, al verificar la cantidad de días recogidos en el conjunto de datos, el resultado es de 3.436 días. Es decir, hay 89 días sin información, lo que representa el 2,5% del total.</p>
 <section id="cantidad-de-registros-por-estación-meteorológica" class="level4" data-number="4.3.5.1">
 <h4 data-number="4.3.5.1" class="anchored" data-anchor-id="cantidad-de-registros-por-estación-meteorológica"><span class="header-section-number">4.3.5.1</span> Cantidad de Registros por Estación Meteorológica</h4>
+<p class="estudio-note">El cotejo de esta edición reprodujo las cinco tablas categóricas con el CSV de origen. En la siguiente tabla histórica, 23 recuentos difieren del CSV y falta la estación SalmonGums.</p>
 <p>La siguiente tabla muestra la cantidad de registros por estación meteorológica desde 2009 hasta 2017.</p>
 <section id="tabla-9.-registros-por-estación" class="level5" data-number="4.3.5.1.1">
 <h5 data-number="4.3.5.1.1" class="anchored" data-anchor-id="tabla-9.-registros-por-estación"><span class="header-section-number">4.3.5.1.1</span> Tabla 9. Registros por estación</h5>
+<div class="estudio-table-wrap" role="region" aria-label="Número de registros por estación" tabindex="0">
 <table class="table">
+<caption>Número de registros por estación</caption>
 <colgroup>
 <col style="width: 21%">
 <col style="width: 10%">
@@ -1223,12 +1195,12 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Location</th>
-<th>count</th>
-<th>Location</th>
-<th>count</th>
-<th>Location</th>
-<th>count</th>
+<th scope="col">Location</th>
+<th scope="col">count</th>
+<th scope="col">Location</th>
+<th scope="col">count</th>
+<th scope="col">Location</th>
+<th scope="col">count</th>
 </tr>
 </thead>
 <tbody>
@@ -1378,6 +1350,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>En la etapa de tratamiento de los datos, asumimos la periodicidad anual y cierta semejanza entre días y meses cercanos. Aunque los 89 días sin información no están distribuidos homogéneamente en casi 10 años, su ausencia no debería ser relevante tras un correcto tratamiento de los datos.</p>
 </section>
 </section>
@@ -1391,9 +1364,9 @@ ul.task-list li input[type="checkbox"] {
 <h4 data-number="4.3.5.3" class="anchored" data-anchor-id="diferencia-de-precipitaciones-en-distintas-ubicaciones"><span class="header-section-number">4.3.5.3</span> Diferencia de Precipitaciones en Distintas Ubicaciones</h4>
 <p>En la figura 7, se visualiza la diferencia de precipitaciones a lo largo del 2016 en tres ubicaciones distintas: Darwin al norte, Melbourne al sureste y Perth al oeste.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/PrecipitacionDistintasZonas.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 7. Precipitaciones a lo largo de 2016.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/PrecipitacionDistintasZonas.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/PrecipitacionDistintasZonas.png" class="img-fluid figure-img" width="746" height="581" alt="Series de precipitación diaria en Darwin, Melbourne Airport y Perth Airport con picos en distintos momentos." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 7. Comparación de la precipitación de tres estaciones a lo largo de 2016.</figcaption>
 </figure>
 </div>
 <p>Finalmente, la próxima etapa del proyecto abordará el tratamiento de los datos y proporcionará una gráfica de las precipitaciones medias por mes, así como la determinación de las posibilidades de precipitación a priori.</p>
@@ -1430,29 +1403,29 @@ ul.task-list li input[type="checkbox"] {
 <p>Tal y como se vió en la etapa previa, nuestro conjunto de datos no contiene registros vacíos o inválidos, por tanto, la limpieza se fundamenta en el análisis de los valores de cada atributo.</p>
 <p>En la figura 3 se observa cómo la mitad de valores del atributo <em>Sunshine</em> son <em>Na</em> y, en menor medida, <em>Evaporation</em>, <em>Cloud3pm</em> y <em>Cloud9am</em> presentan un número altísimo de <em>missing values</em>. La proporción de valores ausentes es tan elevada que hemos considerado oportuno eliminar las variables pues, como hemos visto, tampoco tienen especial relevancia desde el punto de vista meteorológico.</p>
 <p>Tal y como se verá en la próxima sección, las variables categóricas consideradas son <em>WindGustDir</em>, <em>RainToday</em> y <em>RainTomorrow</em>. En cuanto a la primera, sus valores están uniformemente distribuidos, es por ello que no considerábamos oportuno sustituir los valores faltantes por uno de ellos en particular. Dado que la cantidad de <em>Na</em> es baja hemos decidido eliminar los registros.</p>
-<p>En total se han eliminado 18.620 instancias en el proceso de limpieza. Es decir <span class="math inline">\(\mathrm{NTAIE}=18.620\)</span>, que en términos relativos se corresponde con el valor 0,128.</p>
+<p>En total se han eliminado 18.620 instancias en el proceso de limpieza. Es decir NTAIE = 18.620, que en términos relativos se corresponde con el valor 0,128.</p>
 </section>
 <section id="selección-atributos" class="level3" data-number="4.5.4">
 <h3 data-number="4.5.4" class="anchored" data-anchor-id="selección-atributos"><span class="header-section-number">4.5.4</span> Selección atributos</h3>
 <p>El uso de un árbol de decisión aumenta la relevancia de este apartado del diseño del modelo. Los árboles de decisión suelen conducir a mejores resultados cuando la dimensionalidad del conjunto de datos es reducida, sobre todo teniendo en cuenta que el árbol tiene profundidad 5. Consecuentemente cobra sentido la documentación realizada sobre meteorología, permitiendo una reducción manual de la dimensionalidad fundamentada, referenciando a estudios científicos sobre el tema.</p>
 <p>Como ya se ha indicado, no hemos considerado las variables <em>Sunshine</em>, <em>Evaporation</em>, <em>Cloud9am</em> y <em>Cloud3pm</em> por su gran cantidad de valores ausentes y su poca relevancia desde el punto de vista meteorológico.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/MatrizCorrelaciones.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 8. Histograma de las diferentes variables numéricas.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/MatrizCorrelaciones.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/MatrizCorrelaciones.png" class="img-fluid figure-img" width="1041" height="858" alt="Mapa de calor de las correlaciones de las variables numéricas antes de la selección de atributos." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 8. Matriz de correlaciones utilizada para detectar atributos redundantes.</figcaption>
 </figure>
 </div>
 <p>En la figura 8 se observa cómo hay una cantidad notable de atributos redundantes, pues no solo están notablemente correlados con algún otro, sino que las correlaciones de ambos con el resto de atributos son similares (u opuestas en el caso de correlación negativa). Este es el motivo de no considerar las variables <em>MaxTemp</em>, <em>WindSpeed9am</em>, <em>WindSpeed3pm</em>, <em>Humidity9am</em> y <em>Pressure9am</em>.</p>
 <p>Se ha preferido conservar las variables con mediciones más próximas al día siguiente, es decir, aquellas terminadas en <em>3pm</em>. En cuanto a la velocidad del viento, se ha conservado la velocidad máxima por ser la más general.</p>
 <p>Es cierto que todas los atributos de temperatura presentan una elevada correlación entre ellos pero cada uno tiene distintas correlaciones con el resto de variables. Por otro lado, en cuanto a meteorología es lógico conservar tres variables de temperatura pues en todos los documentos referenciados se hace hincapié en la relevancia de esta magnitud sobre el clima. El que sí se ha eliminado es <em>MaxTemp</em>, ya que la inmensa mayoría de los días la temperatura máxima se da a las 3pm y así lo muestra la Figura 8, en términos de correlaciones.</p>
-<p>Argumentos análogos a los anteriores, considerando la alta correlación entre las variables de dirección del viento dada por el test <span class="math inline">\(\chi^2\)</span> de la entrega anterior justifican la eliminación de <em>WindDir9am</em> y <em>WindDir3pm</em>.</p>
+<p>Argumentos análogos a los anteriores, considerando la alta correlación entre las variables de dirección del viento dada por el test χ<sup>2</sup> de la entrega anterior justifican la eliminación de <em>WindDir9am</em> y <em>WindDir3pm</em>.</p>
 <p>La variable <em>Rainfall</em> no se ha eliminado dado que tiene una muy baja correlación con el resto de variables numéricas. Si bien es cierto que está fuertemente correlada con el atributo <em>RainToday</em> aporta información que difícilmente se puede extraer del resto de mediciones pues no es lo mismo una lluvia ligera a que precipitaciones torrenciales. Cabe destacar que los modelos meteorológicos consultados no hacen referencia a la cantidad de precipitaciones pero esto se debe a que son mucho más precisos y se basan en el análisis dinámico de la atmósfera. Es decir, tienen en cuenta la evolución de la misma tanto en el tiempo como en el espacio, lo cual escapa al modelo que nosotros planteamos. Precisamente <em>Rainfall</em> compensa en ciertos casos esa falta de información dinámica pues la cantidad de precipitaciones está ligada al tipo de nube que las provoca, dato al cuál no se tiene acceso de ninguna otra manera. Sencillamente, si llueve mucho un día, será más probable que llueva también al siguiente que si llueve poco.</p>
 <p>Analizando ahora las variables categóricas, tanto <em>RainToday</em> como <em>WindGustDir</em> no han sido eliminadas por estar fuertemente correladas con <em>RainTomorrow</em> y, en consecuencia, tener gran capacidad predictiva.</p>
 <p>Las variables <em>Day</em> y <em>Month</em> también se han utilizado en el modelo, deshechando la información que aporta el año por considerarla poco relevante desde nuestro punto de vista. Consideramos que la fecha aporta una gran cantidad de información pero por el caracter estacional de las precipitaciones; el año, a lo sumo, puede aportar información sobre la tendencia de las precipitaciones en el largo plazo, pero no creemos que se pueda extraer tal tendencia a partir de una muestra de 10 años.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/atrfinales.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 9. Matriz de correlaciones</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/atrfinales.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/atrfinales.png" class="img-fluid figure-img" width="808" height="595" alt="Mapa de calor de los atributos seleccionados, con correlaciones altas entre las temperaturas a distintas horas." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 9. Correlaciones entre los atributos conservados para el modelo inicial.</figcaption>
 </figure>
 </div>
 <p>En conclusión, los atributos seleccionados son los siguientes: <em>Location</em>, <em>Day</em>, <em>Month</em>, <em>MinTemp</em>, <em>Temp9am</em>, <em>Temp3pm</em>, <em>WindGustDir</em>, <em>WindGustSpeed</em>, <em>Humidity3pm</em>, <em>Pressure3pm</em>, <em>Rainfall</em> y <em>RainToday</em></p>
@@ -1470,11 +1443,13 @@ ul.task-list li input[type="checkbox"] {
 <section id="evaluación-del-modelo" class="level3" data-number="4.5.6">
 <h3 data-number="4.5.6" class="anchored" data-anchor-id="evaluación-del-modelo"><span class="header-section-number">4.5.6</span> Evaluación del modelo</h3>
 <p>Tras entrenar el modelo con los datos de entrenamiento y evaluar el rendimiento con los datos de prueba obtenemos los siguientes resultados:</p>
+<div class="estudio-table-wrap" role="region" aria-label="Evaluación del árbol de decisión inicial" tabindex="0">
 <table class="table">
+<caption>Evaluación del árbol de decisión inicial</caption>
 <thead>
 <tr class="header">
-<th>Métrica</th>
-<th>Valor</th>
+<th scope="col">Métrica</th>
+<th scope="col">Valor</th>
 </tr>
 </thead>
 <tbody>
@@ -1488,6 +1463,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p>Como vimos anteriormente el valor relativo de NTAIE era 0,128 que es menor al error obtenido. # Conclusiones entrega 2 El modelo desarrollado tiene una tasa de acierto de 0,830 mientras que en el conjunto de prueba encontramos una distribución de clases de 0,775 <em>No</em> y 0,225 <em>Yes</em> obviando los <em>missing values</em>. Esto significa que el modelo mejora en más de 5 puntos porcentuales la tasa de acierto con respecto a una predicción basada en decir que no va a llover mañana independientemente de las mediciones.</p>
 <p>En conjuntos con clases tan desbalanceadas es complicado hacer grandes mejoras en la tasa de error, por lo que el resultado obtenido es razonable. Como cabría esperar, dista mucho de los modelos meteorológicos utilizados en la práctica, que alcanzan tasas de acierto superiores a 0,950 pero en ningún caso se espera alcanzar una tasa próxima siquiera. Esto se debe, entre otras cosas, a que no disponemos de datos suficientes para describir los fenómenos climatológicos que provocan precipitaciones, condicionados por un gran número de factores dinámicos y sus variaciones en tiempo y espacio.</p>
 <p>Además, la distribución de clases particular de este <em>dataset</em> hace que la tasa de error no sea un evaluador especialmente descriptivo, con lo que es razonable esperar a futuras entregas para evaluar en profundidad del clasificador que hemos desarrollado.</p>
@@ -1496,6 +1472,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="creación-selección-y-evaluación-de-modelos" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="creación-selección-y-evaluación-de-modelos"><span class="header-section-number">4.6</span> Creación, selección y evaluación de modelos</h2>
+<p class="estudio-note">Los guiones Scala recuperados asignan <code>0</code> a los días con lluvia (<code>Yes</code>) y <code>1</code> a los días sin lluvia (<code>No</code>). La explicación de la primera matriz invierte esa correspondencia. A partir de las matrices del informe, esta edición calculó que el bosque aleatorio detectó el 48,0 % de los días con lluvia y la regresión logística el 54,0 %. Las áreas de la tabla usan etiquetas predichas. Los guiones generan por separado puntos ROC a partir de probabilidades.</p>
 <section id="clusterización" class="level3" data-number="4.6.1">
 <h3 data-number="4.6.1" class="anchored" data-anchor-id="clusterización"><span class="header-section-number">4.6.1</span> Clusterización</h3>
 <p>Previo a introducir el grueso del contenido de esta entrega hemos considerado necesario explicar la motivación y análisis del <em>clustering</em> que se ha comentado en las anteriores etapas del proyecto.</p>
@@ -1513,51 +1490,51 @@ ul.task-list li input[type="checkbox"] {
 <li>Suma días de lluvia.</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/ZonasAustralia.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 10. Zonas climáticas de Australia.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/ZonasAustralia.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/ZonasAustralia.png" class="img-fluid figure-img" width="750" height="517" alt="Mapa del Bureau of Meteorology que sitúa desierto y pastizal en el interior y regiones templadas en la costa sur." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 10. Clasificación climática de Australia utilizada para interpretar los grupos.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/LluviasAustralia.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 11. Estacionalidad de las lluvias en Australia.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/LluviasAustralia.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/LluviasAustralia.png" class="img-fluid figure-img" width="750" height="517" alt="Mapa de regímenes de precipitación. Las lluvias de verano predominan en el norte y las de invierno en parte del sur." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 11. Estacionalidad de la precipitación en las regiones de Australia.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/ClusterAustralia.png" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 12. Estaciones meteorológicas del dataset.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/ClusterAustralia.png" title="Ver el gráfico a tamaño completo"><img src="imagenes/ClusterAustralia.png" class="img-fluid figure-img" width="862" height="589" alt="Mapa con marcadores de cuatro colores para la asignación de grupos a cada estación." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 12. Distribución geográfica de las estaciones por grupo.</figcaption>
 </figure>
 </div>
 <p>Atendiendo al dibujo ya introducido en el primer entregable (Figura 10) hemos decidido tomar 4 <em>clusters</em> que deberían reducir los tipos de clima así como agrupar climas parecidos. Precisamente el resultado obtenido se muestra en la Figura 12, que permite una comparación rápida de los <em>clusters</em> con las zonas climáticas. Además, se incluye la Figura 11, que a su vez permite cotejar los resultados obtenidos con la estacionalidad de las lluvias.</p>
 <p>Los dos mapas climáticos han sido extraídos directamente de la web del Bureau of Meteorology of Australia <em>Bureau</em>. Por otro lado, en la Figura 12 el color de la chincheta representa el <em>cluster</em> al que pertenece la estación meteorológica.</p>
 <p>Las gráficas siguientes permiten intuir la relación que guardan las estaciones de un mismo <em>cluster</em>. Asimismo, lo razonable de su interpretación sirve de aval a la hora de asumir que el <em>clustering</em> se ha realizado correctamente.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/raintemp.jpeg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 13. Representación de las diferentes estaciones tomando sus precipitaciones frente a su temperatura máxima.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/raintemp.jpeg" title="Ver el gráfico a tamaño completo"><img src="imagenes/raintemp.jpeg" class="img-fluid figure-img" width="687" height="421" alt="Dispersión de la precipitación media frente a la temperatura máxima, con los puntos diferenciados según su grupo." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 13. Relación entre temperatura máxima y precipitación media por estación.</figcaption>
 </figure>
 </div>
 <p>En la figura 13 se observa cómo existe una aparente relación entre la temperatura máxima y las precipitaciones de las estaciones que están agrupadas. De hecho el <em>cluster</em> 4 podría corresponderse con zonas con un clima más desértico (pocas precipitaciones y altas temperaturas); el 1 y el 2 presentan precipitaciones notables y altas temperaturas, lo cual podría asimilarse a los climas tropicales y subtropicales, y, por último, el <em>cluster</em> número 3 agrupa lugares con precipitaciones débiles.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/mintempmaxtemp.jpeg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 14. Representación de las diferentes estaciones tomando su temperatura mínima frente a su temperatura máxima.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/mintempmaxtemp.jpeg" title="Ver el gráfico a tamaño completo"><img src="imagenes/mintempmaxtemp.jpeg" class="img-fluid figure-img" width="687" height="421" alt="Dispersión de la temperatura mínima frente a la máxima, con los puntos diferenciados según su grupo." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 14. Temperaturas mínima y máxima por estación y grupo.</figcaption>
 </figure>
 </div>
 <p>En la representación de la figura 14 no es tan clara la disgregación de los <em>clusters</em>, pero sí parece separar las estaciones con temperaturas más extremas de las demás. Aparentemente las ubicaciones con temperaturas mínimas más altas se agrupan en dos <em>clusters</em> mientras que aquellas con temperaturas altas mayores lo hacen en los otros dos. Esto no deja de ser curioso pues, al menos para personas con conocimientos muy limitados de meteorología como es nuestro caso, parecería razonable pensar que allí donde se alcanzan mayores temperaturas máximas también se alcanzarán las mínimas. Por el contrario la parte superior derecha del gráfico parece relativamente vacía y los puntos parecen agruparse más bien en torno a una recta decreciente. En cualquier caso la poca correlación que guardan los puntos de la figura 14 no permite extraer conclusiones sobre la relación entre temperaturas máximas y mínimas con un nivel de confianza alto.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/humlluvias.jpeg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 15. Representación de las diferentes estaciones tomando la humedad media frente a la cantidad de días de lluvia.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/humlluvias.jpeg" title="Ver el gráfico a tamaño completo"><img src="imagenes/humlluvias.jpeg" class="img-fluid figure-img" width="687" height="421" alt="Dispersión de la humedad media a las 15:00 frente al número de días de lluvia, con los puntos diferenciados según su grupo." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 15. Humedad y número de días de lluvia por estación y grupo.</figcaption>
 </figure>
 </div>
 <p>Al contrario que en el caso anterior, la figura 15 muestra una correlación que sí es esperable entre la humedad y las precipitaciones. Precisamente esta alta correlación permite diferenciar mucho más claramente los <em>clusters</em>, pero consecuentemente, aporta poca información.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/clusterplot.jpeg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 16. Representación de los en dos dimensiones.</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/clusterplot.jpeg" title="Ver el gráfico a tamaño completo"><img src="imagenes/clusterplot.jpeg" class="img-fluid figure-img" width="687" height="421" alt="Proyección bidimensional de estaciones, con los contornos y los símbolos de los cuatro grupos." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 16. Proyección de los cuatro grupos de estaciones en dos dimensiones.</figcaption>
 </figure>
 </div>
 <p>Tomando ahora variables adecuadas, se obtiene una representación gráfica de los <em>clusters</em> donde se observan claramente sus divisiones y cómo dos de ellos se encuentran notablemente más próximos en el espacio de variables que los otros dos.</p>
@@ -1566,15 +1543,17 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="primer-modelo" class="level3" data-number="4.6.2">
 <h3 data-number="4.6.2" class="anchored" data-anchor-id="primer-modelo"><span class="header-section-number">4.6.2</span> Primer modelo</h3>
-<p>El primer modelo es un Random Forest que hemos entrenado modificando y buscando los parámetros correctos. Hemos modificado en un principio la máxima profundidad, el máximo número de discretizadores de las variables continuas y el número de árboles del bosque. Comenzamos viendo que los mejores valores para estas características son <span class="math inline">\(numTrees=20\)</span>, <span class="math inline">\(maxDepth=15\)</span> y <span class="math inline">\(maxBins=50\)</span>. Posteriormente realizamos otro modelo viendo si se podía reducir el número de bins ahora que ya no teníamos las 49 estaciones tras haberlas sustituido por su cluster correspondiente.</p>
+<p>El primer modelo es un Random Forest que hemos entrenado modificando y buscando los parámetros correctos. Hemos modificado en un principio la máxima profundidad, el máximo número de discretizadores de las variables continuas y el número de árboles del bosque. Comenzamos viendo que los mejores valores para estas características son <code>numTrees = 20</code>, <code>maxDepth = 15</code> y <code>maxBins = 50</code>. Posteriormente realizamos otro modelo viendo si se podía reducir el número de bins ahora que ya no teníamos las 49 estaciones tras haberlas sustituido por su cluster correspondiente.</p>
 <p>Por último probamos las demás características como el menor número de instancias por nodo, el umbral de información necesaria para realizar una división en un nodo, si se deben almacenar los identificadores en caché y el intervalo para almacenar checkpoints. Tras el crossvalidator obtenemos que los parámetros correctos son: número de árboles: 20, profundidad máxima: 15, número máximo de bins: 50, mínimo de instancias por nodo: 5, mínimo de ganancia de información: 0.0, caché de IDs de nodos: false e intervalo de checkpoint: 10.</p>
 <p>En el conjunto de entrenamiento nos da un AUC 0.8646.</p>
 <p>Con dichos parámetros y en el conjunto de prueba hemos obtenido las siguientes métricas.</p>
+<div class="estudio-table-wrap" role="region" aria-label="Resultados en prueba del bosque aleatorio" tabindex="0">
 <table class="table">
+<caption>Resultados en prueba del bosque aleatorio</caption>
 <thead>
 <tr class="header">
-<th>Métrica</th>
-<th>Valor</th>
+<th scope="col">Métrica</th>
+<th scope="col">Valor</th>
 </tr>
 </thead>
 <tbody>
@@ -1616,32 +1595,37 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>Resultados métricas Random Forest</strong></p>
-<p><strong>Matriz de confusión del modelo 1</strong> <span class="math display">\[
-\begin{array}{c|cc}
-    &amp; \text{0.0} &amp; \text{1.0} \\
-\hline
-\text{0.0} &amp; 4632 &amp; 5027 \\
-\text{1.0} &amp; 1497 &amp; 31563 \\
-\end{array}
-\]</span></p>
+<div class="estudio-table-wrap" role="region" aria-label="Matriz de confusión del modelo 1" tabindex="0">
+<table class="table">
+<caption>Matriz de confusión del modelo 1</caption>
+<thead><tr><th scope="col">Clase</th><th scope="col">0.0</th><th scope="col">1.0</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.0</th><td>4632</td><td>5027</td></tr>
+<tr><th scope="row">1.0</th><td>1497</td><td>31563</td></tr>
+</tbody>
+</table>
+</div>
 <p>La anterior matriz nos muestra como unos los días que llueve al día siguiente y como ceros los que no. Como vemos, nuestro modelo falla en la clase menos prioritaria. Pero acierta en la clase mayaritaria, si no sería un despropósito. A pesar de esto mejoramos el modelo trivial, aquel modelo que decía que nunca llovía.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/CurvaRocRandomForest.jpg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 17. Curva Roc Random Forest</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/CurvaRocRandomForest.jpg" title="Ver el gráfico a tamaño completo"><img src="imagenes/CurvaRocRandomForest.jpg" class="img-fluid figure-img" width="4036" height="2319" alt="Curva que representa la tasa de verdaderos positivos frente a la de falsos positivos del bosque aleatorio." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 17. Curva ROC del bosque aleatorio publicada en el informe.</figcaption>
 </figure>
 </div>
 </section>
 <section id="segundo-modelo" class="level3" data-number="4.6.3">
 <h3 data-number="4.6.3" class="anchored" data-anchor-id="segundo-modelo"><span class="header-section-number">4.6.3</span> Segundo modelo</h3>
-<p>El segundo modelo es una regresión logística en la que modificamos los parámetros de iteraciones máximas, la mezcla entre L1 y L2, el threshold es el umbral y la fuerza de regularización. Tras usar validación cruzada los mejores parámetros son <span class="math inline">\(regParam= 0.01\)</span>, <span class="math inline">\(elasticNetParam= 0.5\)</span>, <span class="math inline">\(threshold=0.6\)</span> y <span class="math inline">\(maxIters=10\)</span> que nos dan un valor de AUC de 0.84798.</p>
+<p>El segundo modelo es una regresión logística en la que modificamos los parámetros de iteraciones máximas, la mezcla entre L1 y L2, el threshold es el umbral y la fuerza de regularización. Tras usar validación cruzada los mejores parámetros son <code>regParam = 0.01</code>, <code>elasticNetParam = 0.5</code>, <code>threshold = 0.6</code> y <code>maxIters = 10</code> que nos dan un valor de AUC de 0.84798.</p>
 <p>A continuación veremos los valores de las métricas pedidas para la evaluación con el conjunto de prueba.</p>
+<div class="estudio-table-wrap" role="region" aria-label="Resultados en prueba de la regresión logística" tabindex="0">
 <table class="table">
+<caption>Resultados en prueba de la regresión logística</caption>
 <thead>
 <tr class="header">
-<th>Métrica</th>
-<th>Valor</th>
+<th scope="col">Métrica</th>
+<th scope="col">Valor</th>
 </tr>
 </thead>
 <tbody>
@@ -1683,22 +1667,25 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>Resultados métricas Regresión Logística</strong></p>
 <p>Más adelante vamos a comparar estos dos resultados.</p>
-<p><strong>Matriz de confusión del modelo 2</strong> <span class="math display">\[
-\begin{array}{c|cc}
-    &amp; \text{0.0} &amp; \text{1.0} \\
-\hline
-\text{0.0} &amp; 5220 &amp; 4439 \\
-\text{1.0} &amp; 2513 &amp; 30547 \\
-\end{array}
-\]</span></p>
+<div class="estudio-table-wrap" role="region" aria-label="Matriz de confusión del modelo 2" tabindex="0">
+<table class="table">
+<caption>Matriz de confusión del modelo 2</caption>
+<thead><tr><th scope="col">Clase</th><th scope="col">0.0</th><th scope="col">1.0</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.0</th><td>5220</td><td>4439</td></tr>
+<tr><th scope="row">1.0</th><td>2513</td><td>30547</td></tr>
+</tbody>
+</table>
+</div>
 <p>En esta tabla vemos como se clasifica mejor a los días que va a llover a cambio de perder algunas clasificaciones.</p>
 <p>A continuación vemos la curva ROC de la regresión logística:</p>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="imagenes/CurvaRocRegresionLogistica.jpg" class="img-fluid figure-img"></p>
-<figcaption class="figure-caption">Figura 18. Curva Roc Regresión Logística</figcaption>
+<figure class="figure estudio-figure">
+<p><a class="estudio-figure-link" href="./imagenes/CurvaRocRegresionLogistica.jpg" title="Ver el gráfico a tamaño completo"><img src="imagenes/CurvaRocRegresionLogistica.jpg" class="img-fluid figure-img" width="2577" height="1841" alt="Curva que representa la tasa de verdaderos positivos frente a la de falsos positivos de la regresión logística." loading="lazy" decoding="async"></a></p>
+<figcaption class="figure-caption">Figura 18. Curva ROC de la regresión logística publicada en el informe.</figcaption>
 </figure>
 </div>
 </section>
@@ -1727,6 +1714,17 @@ ul.task-list li input[type="checkbox"] {
 
 
 </section>
+
+
+<nav id="quarto-sidebar" class="estudio-related" aria-labelledby="estudios-relacionados">
+  <h2 id="estudios-relacionados">Otros estudios del portafolio</h2>
+  <ul>
+    <li><a href="./EDA.html">Candidatos de Kepler</a></li>
+    <li><a href="./clusters.html">Segmentación de clientes</a></li>
+    <li><a href="./zumonaranjas.html">Compras de zumo de naranja</a></li>
+    <li><a href="./TFG.html">TFG original</a></li>
+  </ul>
+</nav>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1962,18 +1960,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./clusters.html" class="pagination-link">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Diversos tipos de clusterización</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./zumonaranjas.html" class="pagination-link">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validación cruzada en diversos modelos</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 
 

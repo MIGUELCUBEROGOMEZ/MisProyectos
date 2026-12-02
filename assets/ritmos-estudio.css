@@ -1,0 +1,500 @@
+.ritmos-page {
+  --ritmos-ink: #263238;
+  --ritmos-teal: #246064;
+  --ritmos-coral: #a33d31;
+  --ritmos-rule: #c3d2cc;
+  --ritmos-paper: #fcfdfa;
+}
+
+.ritmos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.34fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
+  align-items: center;
+  margin-block-start: clamp(1.15rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-radius: 1.25rem;
+  background: #263238;
+  color: #f7faf5;
+}
+
+.ritmos-hero .eyebrow {
+  margin: 0;
+  color: #b5d6cf;
+}
+
+.ritmos-hero h1 {
+  margin: 0.4rem 0 0.75rem;
+  color: #fff;
+  font: 400 clamp(2.6rem, 6.5vw, 5.5rem)/1.04 var(--serif, Georgia, serif);
+  letter-spacing: -0.05em;
+}
+
+.ritmos-intro {
+  max-width: 37rem;
+  margin: 0 0 1.5rem;
+  color: #e6ebe0;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+}
+
+.ritmos-actions,
+.ritmos-index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.25rem;
+}
+
+.ritmos-hero a {
+  color: #f4f1bb;
+  font-weight: 650;
+}
+
+.ritmos-hero .ritmos-action {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.45rem;
+  background: #f4f1bb;
+  color: #263238;
+  text-decoration: none;
+}
+
+.ritmos-hero .ritmos-action:hover {
+  background: #e6ebe0;
+}
+
+.ritmos-hero a:focus-visible {
+  outline: 3px solid #f4f1bb;
+  outline-offset: 4px;
+}
+
+.ritmos-facts {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.ritmos-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid #5ca4a9;
+}
+
+.ritmos-facts dd {
+  margin: 0;
+  color: #f4f1bb;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ritmos-facts dt {
+  color: #e6ebe0;
+  font-size: 0.9rem;
+}
+
+.ritmos-index {
+  padding: 1.15rem 0;
+  border-block-end: 1px solid var(--ritmos-rule);
+  font-size: 0.94rem;
+}
+
+.ritmos-section {
+  margin-block: clamp(2.25rem, 6vw, 4.5rem);
+  scroll-margin-block-start: 1.5rem;
+}
+
+.ritmos-section h2 {
+  max-width: 28ch;
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.8rem, 4.5vw, 2.65rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.ritmos-section h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.ritmos-section > p:not(.eyebrow),
+.ritmos-section > ul {
+  max-width: 74ch;
+}
+
+.ritmos-section p,
+.ritmos-section ul {
+  margin-block: 0 0.9rem;
+}
+
+.ritmos-section .eyebrow {
+  margin-block-end: 0.5rem;
+}
+
+.ritmos-section code {
+  overflow-wrap: anywhere;
+}
+
+.ritmos-section pre {
+  max-width: 42rem;
+  margin: 0.8rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--ritmos-rule);
+  border-radius: 0.45rem;
+  background: var(--ritmos-paper);
+  font-size: 0.9rem;
+}
+
+.ritmos-result-table {
+  width: 100%;
+  max-width: 46rem;
+  margin-block: 1.25rem;
+  border-collapse: collapse;
+  background: var(--ritmos-paper);
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ritmos-result-table caption {
+  padding-block-end: 0.5rem;
+  color: var(--ritmos-teal);
+  font-weight: 650;
+  text-align: start;
+}
+
+.ritmos-result-table th,
+.ritmos-result-table td {
+  padding: 0.5rem clamp(0.35rem, 1.5vw, 0.9rem);
+  border-block-end: 1px solid var(--ritmos-rule);
+  text-align: end;
+}
+
+.ritmos-result-table th:first-child {
+  text-align: start;
+}
+
+.ritmos-result-table thead {
+  background: #e6ebe0;
+}
+
+.ritmos-band,
+.ritmos-models article,
+.ritmos-variance,
+.ritmos-lab {
+  padding: clamp(1rem, 2.8vw, 1.5rem);
+  border: 1px solid var(--ritmos-rule);
+  border-radius: 0.8rem;
+  background: var(--ritmos-paper);
+}
+
+.ritmos-band {
+  max-width: 54rem;
+  margin-block: 1.25rem;
+  border-inline-start: 0.3rem solid #5ca4a9;
+}
+
+.ritmos-band p:last-child,
+.ritmos-models p:last-child,
+.ritmos-variance p:last-child {
+  margin-block-end: 0;
+}
+
+.ritmos-section .ritmos-equation {
+  margin-block: 0 0.75rem;
+  color: var(--ritmos-ink);
+  font: 1.12rem/1.6 Georgia, serif;
+}
+
+.ritmos-models {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.ritmos-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.32fr);
+  align-items: start;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.ritmos-published,
+.ritmos-chart {
+  margin: 0;
+}
+
+.ritmos-published > a {
+  display: block;
+}
+
+.ritmos-published img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ritmos-rule);
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+.ritmos-published figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+}
+
+.ritmos-variance {
+  background: #eff5ed;
+}
+
+.ritmos-variance dl {
+  margin: 0 0 0.85rem;
+}
+
+.ritmos-variance dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.32rem;
+  border-block-end: 1px solid var(--ritmos-rule);
+}
+
+.ritmos-variance dd {
+  margin: 0;
+  color: var(--ritmos-teal);
+  font-weight: 700;
+}
+
+.ritmos-variance p {
+  font-size: 0.9rem;
+}
+
+.ritmos-indices,
+.ritmos-sources ul {
+  padding-inline-start: 1.25rem;
+}
+
+.ritmos-indices li,
+.ritmos-sources li {
+  margin-block-end: 0.6rem;
+}
+
+.ritmos-detail {
+  max-width: 54rem;
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--ritmos-rule);
+}
+
+.ritmos-detail summary {
+  cursor: pointer;
+  color: var(--ritmos-teal);
+  font-weight: 700;
+}
+
+.ritmos-detail > p:first-of-type {
+  margin-block-start: 0.85rem;
+}
+
+.ritmos-lab {
+  margin-block: 1.25rem;
+}
+
+.ritmos-controls {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 0 0.85rem;
+  border: 0;
+}
+
+.ritmos-controls legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ritmos-control-grid {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(8rem, 0.45fr) auto;
+  align-items: start;
+  gap: 0.8rem 1.25rem;
+}
+
+.ritmos-controls label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  font-weight: 650;
+}
+
+.ritmos-controls label var {
+  font-weight: 500;
+}
+
+.ritmos-controls p {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+}
+
+.ritmos-controls input,
+.ritmos-controls select,
+.ritmos-controls button {
+  box-sizing: border-box;
+  min-height: 2.45rem;
+  margin: 0;
+  color: var(--ritmos-ink);
+  font: inherit;
+}
+
+.ritmos-controls input,
+.ritmos-controls select {
+  width: 100%;
+}
+
+.ritmos-controls input {
+  accent-color: var(--ritmos-teal);
+}
+
+.ritmos-controls select,
+.ritmos-controls button {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #809892;
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.ritmos-controls button {
+  align-self: start;
+  margin-top: calc(1lh + 0.35rem);
+  background: #e6ebe0;
+  cursor: pointer;
+}
+
+.ritmos-controls button:hover {
+  background: #d7e5dd;
+}
+
+.ritmos-chart canvas {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: clamp(15.5rem, 42vw, 22rem);
+  border: 1px solid var(--ritmos-rule);
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.ritmos-chart .ritmos-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+  margin: 0.55rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.ritmos-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.ritmos-dot {
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: var(--ritmos-ink);
+}
+
+.ritmos-line {
+  width: 1.15rem;
+  border-block-start: 3px solid var(--ritmos-teal);
+}
+
+.ritmos-line.ritmos-cosinor {
+  border-block-start: 3px dashed var(--ritmos-coral);
+}
+
+.ritmos-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.ritmos-metrics > div {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.4rem;
+  background: #e6ebe0;
+}
+
+.ritmos-metrics dt,
+.ritmos-metric-note {
+  font-size: 0.88rem;
+}
+
+.ritmos-metrics dd {
+  margin: 0.15rem 0 0;
+  color: var(--ritmos-teal);
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.ritmos-lab .ritmos-metric-note {
+  margin: 0.6rem 0 0;
+}
+
+@media (max-width: 740px) {
+  .ritmos-hero,
+  .ritmos-evidence,
+  .ritmos-models {
+    grid-template-columns: 1fr;
+  }
+
+  .ritmos-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ritmos-facts dt {
+    font-size: 0.82rem;
+  }
+
+  .ritmos-variance {
+    max-width: 24rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .ritmos-control-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .ritmos-control-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ritmos-controls button {
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .ritmos-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .ritmos-metrics > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+}

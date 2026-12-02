@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trabajo de fin de máster de Miguel Cubero Gómez sobre señales circadianas de actividad, sueño y frecuencia cardiaca. Incluye un experimento reproducible sobre cosinor y FMM.">
+  <title>Ritmos circadianos · Miguel Cubero Gómez</title>
+  <link rel="stylesheet" href="./assets/portfolio.css">
+  <link rel="stylesheet" href="./assets/ritmos-estudio.css">
+  <script src="./assets/ritmos-experimento.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand-mark" aria-hidden="true"></span>
+      Miguel Cubero Gómez
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="./index.html">Inicio</a>
+      <a href="./inferencia.html">Inferencia variacional</a>
+      <a href="./ritmos.html" aria-current="page">Ritmos circadianos</a>
+    </nav>
+  </header>
+
+  <main class="site-main ritmos-page" id="contenido" tabindex="-1">
+    <header class="ritmos-hero">
+      <div>
+        <p class="eyebrow">Trabajo Fin de Máster · Universidad de Valladolid · 2024</p>
+        <h1>Ritmos circadianos</h1>
+        <p class="ritmos-intro">¿En qué se parecen y en qué se diferencian nuestros ritmos diarios? En mi TFM, dos componentes explicaron cerca del 88&nbsp;% de la variación de una señal que reúne movimiento, frecuencia cardiaca y cambios de postura. <a href="#resultados">Ver las curvas originales</a>.</p>
+        <div class="ritmos-actions">
+          <a class="ritmos-action" href="#experimento">Probar el experimento</a>
+          <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content">Leer el TFM (PDF)</a>
+        </div>
+      </div>
+      <dl class="ritmos-facts" aria-label="Características del análisis">
+        <div><dt>Participantes en MMASH</dt><dd>22</dd></div>
+        <div><dt>Observación por persona</dt><dd>≈ 24 h</dd></div>
+        <div><dt>Intervalo de wMvFC</dt><dd>15 min</dd></div>
+      </dl>
+    </header>
+
+    <nav class="ritmos-index" aria-label="En esta página">
+      <a href="#datos">Datos</a>
+      <a href="#modelos">Modelos paramétricos</a>
+      <a href="#resultados">Análisis no paramétrico</a>
+      <a href="#experimento">Experimento</a>
+      <a href="#mmash-bloques">Comparación con MMASH</a>
+      <a href="#reproducibilidad">Reproducibilidad</a>
+    </nav>
+
+    <section class="ritmos-section" id="datos" aria-labelledby="datos-titulo">
+      <h2 id="datos-titulo">De los sensores a la señal diaria</h2>
+      <p>MMASH registró aproximadamente un día de datos para cada uno de 22 hombres jóvenes sanos. El TFM combinó la magnitud del movimiento de la muñeca, la frecuencia cardiaca y los cambios de postura de <code>Actigraph.csv</code> para construir la medida <strong>wMvFC</strong>. Los datos de sueño, los cuestionarios y las muestras de saliva sirvieron para análisis complementarios. <a href="https://physionet.org/content/mmash/1.0.0/">MMASH 1.0.0 en PhysioNet</a></p>
+
+      <div class="ritmos-band">
+        <p class="ritmos-equation"><var>wMvFC</var> = <var>w</var> × (<var>Mv</var><sub>esc</sub> + <var>FC</var><sub>esc</sub>) / 2</p>
+        <p><var>Mv</var><sub>esc</sub> y <var>FC</var><sub>esc</sub> son el movimiento y la frecuencia cardiaca en escala min–max. Cada valor resume 15 minutos. <var>w</var> es el recuento de cambios de postura en ese intervalo, sustituido por 0,5 cuando el recuento es cero. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=29">Definición en el TFM (p. 29)</a></p>
+      </div>
+
+      <details class="ritmos-detail">
+        <summary>Preprocesado y cobertura de cada análisis</summary>
+        <p>La memoria describe un recorte entre los percentiles 5 y 95 de movimiento y frecuencia cardiaca. En <code>R_FMM.R</code>, <code>R_AnalisisFuncional.R</code> y la aplicación de la presentación, el filtro por percentiles se aplica a la magnitud del movimiento y el escalado min–max se aplica a ambas variables. Los scripts promedian por minuto y después por cuarto de hora, sumando los cambios de postura. Para el ajuste FMM se recorta al intervalo horario común tras desplazar una hora los registros de tres participantes.</p>
+        <p>La memoria describe la consolidación de dos tramos de sueño de un participante y la sustitución de una edad registrada como cero por la media de los demás. La falta de un registro de sueño y la falta de un registro de saliva afectan a los cruces correspondientes. El TFM descarta el intervalo entre latidos de <code>RR.csv</code> por valores anómalos y emplea la frecuencia cardiaca de <code>Actigraph.csv</code>. Los ajustes FMM y el análisis funcional de wMvFC abarcan a los 22 participantes. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=40">Preprocesado del TFM (pp. 40–41)</a></p>
+      </details>
+    </section>
+
+    <section class="ritmos-section" id="modelos" aria-labelledby="modelos-titulo">
+      <h2 id="modelos-titulo">Dos formas de ajustar una onda</h2>
+      <p>En los dos modelos, la observación es una curva periódica más un término de error. Un tiempo <var>h</var> se expresa como el ángulo <var>θ</var> = 2π(<var>h</var> − <var>h</var><sub>0</sub>) / <var>T</var>, donde <var>h</var><sub>0</sub> es el inicio y <var>T</var> la duración del ciclo. El cosinor de la presentación fija un periodo de 96 intervalos de 15 minutos, equivalente a 24 horas. Las llamadas a <code>fitFMM</code> pasan la serie ordenada de wMvFC y usan por defecto una malla equiespaciada sobre un ciclo. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=18">Formulación en el TFM (pp. 18–20)</a></p>
+
+      <div class="ritmos-models">
+        <article>
+          <h3>Cosinor</h3>
+          <p class="ritmos-equation"><var>μ</var>(<var>θ</var>) = <var>M</var> + <var>A</var> cos(<var>θ</var> + <var>ϕ</var>)</p>
+          <p><var>M</var> es el nivel medio del ciclo y <var>A</var> la amplitud. Con el signo positivo que usa la memoria, el máximo de la onda se alcanza en <var>θ</var> = −<var>ϕ</var> módulo 2π. El ascenso y el descenso de la sinusoide son simétricos.</p>
+        </article>
+        <article>
+          <h3>FMM monocomponente</h3>
+          <p class="ritmos-equation"><var>μ</var>(<var>θ</var>) = <var>M</var> + <var>A</var> cos(<var>Φ</var>(<var>θ</var>))<br>
+            <var>Φ</var>(<var>θ</var>) = <var>β</var> + 2 arctan(<var>ω</var> tan((<var>θ</var> − <var>α</var>) / 2))</p>
+          <p>En el modelo de Möbius modulado en frecuencia, <var>M</var> es el intercepto y <var>A</var> la amplitud. El ángulo <var>α</var> desplaza la onda, <var>β</var> interviene en su simetría y <var>ω</var>, entre 0 y 1, controla el apuntamiento. Para <var>ω</var> = 1, la fase equivale a <var>θ</var> + <var>β</var> − <var>α</var> módulo 2π y se recupera el cosinor.</p>
+        </article>
+      </div>
+
+      <p>Los 22 ajustes FMM de la Tabla 4 obtuvieron valores de <var>R</var><sup>2</sup> entre <strong>0,284 y 0,746</strong>. Para agrupar los parámetros, el TFM representó <var>α</var> y <var>β</var> por su seno y coseno. La mayor silueta de la Tabla 5 fue <strong>0,469</strong> con dos grupos jerárquicos. También se exploró una partición en cinco grupos por k-medias (0,366). <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=42">Tablas 4 y 5 (pp. 42–43)</a></p>
+      <p>La comparación publicada con cosinor es gráfica y se centra en dos participantes. En esos ejemplos el FMM recoge mejor el descenso hacia los valores bajos y, en uno de ellos, llega a predecir valores negativos para wMvFC. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=50">Figuras 13 y 14 (p. 50)</a></p>
+    </section>
+
+    <section class="ritmos-section" id="resultados" aria-labelledby="resultados-titulo">
+      <h2 id="resultados-titulo">Cómo varían las curvas entre participantes</h2>
+      <p>El análisis de componentes principales funcionales (ACPF) trata el día de cada participante como una curva. Con <code>fdapace</code> estima la media y los principales patrones de variación entre las 22 trayectorias de wMvFC a partir de las horas disponibles para cada persona. Cada trayectoria se aproxima sumando a la media las autofunciones ponderadas por sus puntuaciones individuales.</p>
+
+      <div class="ritmos-evidence">
+        <figure class="ritmos-published">
+          <a href="./assets/ritmos-tfm-figura-16.png" aria-label="Ampliar la figura de las cuatro primeras autofunciones">
+            <img src="./assets/ritmos-tfm-figura-16.png" width="1280" height="650" loading="lazy" alt="Cuatro curvas sobre las horas de un día. La primera es positiva, la segunda cambia de signo, la tercera varía sobre todo al comienzo y la cuarta se acentúa cerca del final de la noche.">
+          </a>
+          <figcaption>Figura 16. «Cuatro primeras autofunciones». Imagen original de Miguel Cubero Gómez, 2024, <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=52">TFM, p. 52</a>.</figcaption>
+        </figure>
+        <div class="ritmos-variance">
+          <h3>Varianza explicada</h3>
+          <dl>
+            <div><dt>Componente 1</dt><dd>48&nbsp;%</dd></div>
+            <div><dt>Componente 2</dt><dd>40&nbsp;%</dd></div>
+            <div><dt>Componente 3</dt><dd>9&nbsp;%</dd></div>
+            <div><dt>Componente 4</dt><dd>2&nbsp;%</dd></div>
+          </dl>
+          <p>Porcentajes redondeados, transcritos del <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=51">TFM (p. 51)</a>.</p>
+        </div>
+      </div>
+
+      <p>La segunda autofunción toma valores de mayor magnitud al inicio de la noche. La cuarta cambia con más intensidad cerca del despertar. El signo de cada autofunción depende de la convención elegida y se invierte junto con sus puntuaciones. El TFM también agrupó las curvas reconstruidas con distancias de alineamiento temporal dinámico (DTW). <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=52">Resultados del ACPF (pp. 52–57)</a></p>
+
+      <h3>Índices para describir la frecuencia cardiaca</h3>
+      <ul class="ritmos-indices">
+        <li><strong>Amplitud absoluta y relativa.</strong> Comparan las ventanas consecutivas de 10 horas con frecuencia más alta y de 5 horas con frecuencia más baja.</li>
+        <li><strong>Variabilidad intradiaria (IV).</strong> Relaciona las diferencias entre valores consecutivos con la variabilidad total y caracteriza la fragmentación dentro del día.</li>
+        <li><strong>Índice de circadianidad (CI).</strong> Cuantifica qué proporción de la potencia de los primeros armónicos corresponde al primero, mediante Fourier sobre promedios de un minuto. La memoria define el denominador con 12 armónicos y el bloque de cálculo por participante de <code>R_Saliva_Cuestionario.R</code> contempla hasta 24.</li>
+      </ul>
+      <p>Una sola jornada permite describir variaciones dentro del día. Estudiar la estabilidad entre días requiere registros más largos. Los ajustes, agrupamientos y asociaciones del TFM se interpretan en el contexto de esta muestra. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=58">Índices y conclusiones (pp. 58–68)</a></p>
+    </section>
+
+    <section class="ritmos-section" id="experimento" aria-labelledby="experimento-titulo">
+      <p class="eyebrow">Simulación reproducible</p>
+      <h2 id="experimento-titulo">Cuánto pierde un cosinor al ajustar una onda FMM</h2>
+      <p>El experimento genera 96 valores de una onda FMM sin ruido, uno cada cuarto de hora desde las 00:00. Se fijan <var>M</var> = 20 y <var>A</var> = 10 en unidades arbitrarias y <var>α</var> = 0 radianes. Cambia <var>ω</var> y <var>β</var> para ver cómo varía su forma y qué error queda tras ajustar los dos modelos.</p>
+
+      <div class="ritmos-lab" data-ritmos-lab>
+        <fieldset class="ritmos-controls" hidden>
+          <legend>Parámetros de la señal sintética</legend>
+          <div class="ritmos-control-grid">
+            <div>
+              <label for="ritmos-omega"><span>Apuntamiento (<var>ω</var>)</span> <span id="ritmos-omega-valor" aria-hidden="true">0,35</span></label>
+              <input id="ritmos-omega" type="range" min="0.20" max="1" step="0.01" value="0.35" aria-describedby="ritmos-omega-extremos">
+              <p id="ritmos-omega-extremos">0,20 más apuntada · 1 sinusoidal</p>
+            </div>
+            <div>
+              <label for="ritmos-beta"><span>Forma (<var>β</var>)</span></label>
+              <select id="ritmos-beta">
+                <option value="0">0 rad</option>
+                <option value="1" selected>π/2 rad</option>
+                <option value="2">π rad</option>
+              </select>
+            </div>
+            <button type="button" class="ritmos-sinusoid">Probar <var>ω</var> = 1</button>
+          </div>
+        </fieldset>
+
+        <figure class="ritmos-chart" hidden>
+          <canvas role="img" aria-label="Señal sintética y ajustes de cosinor y FMM a lo largo de 24 horas" aria-describedby="ritmos-chart-caption">Comparación de curvas para los parámetros elegidos. Los errores de los dos ajustes se muestran debajo.</canvas>
+          <figcaption id="ritmos-chart-caption">
+            <ul class="ritmos-legend">
+              <li><span class="ritmos-dot" aria-hidden="true"></span>Muestras sintéticas</li>
+              <li><span class="ritmos-line ritmos-cosinor" aria-hidden="true"></span>Ajuste cosinor</li>
+              <li><span class="ritmos-line" aria-hidden="true"></span>Ajuste FMM</li>
+            </ul>
+          </figcaption>
+        </figure>
+
+        <dl class="ritmos-metrics" aria-label="Raíz del error cuadrático medio" aria-live="polite" aria-atomic="true">
+          <div><dt>Cosinor · 96 puntos</dt><dd id="ritmos-cos-error">2,984</dd></div>
+          <div><dt>FMM · 96 puntos</dt><dd id="ritmos-fmm-error">0,000</dd></div>
+          <div><dt>Cosinor · ciclo continuo</dt><dd id="ritmos-teorico-error">2,984</dd></div>
+        </dl>
+        <p class="ritmos-metric-note">Raíz del error cuadrático medio (RECM), en unidades de la señal y redondeada a tres decimales. La malla de ajuste FMM elige <var>ω</var> = <span id="ritmos-omega-ajustado">0,35</span>.</p>
+        <noscript><p>Los valores corresponden a <var>ω</var> = 0,35 y <var>β</var> = π/2. Activa JavaScript para ver la gráfica y cambiar los parámetros.</p></noscript>
+      </div>
+
+      <details class="ritmos-detail" open>
+        <summary>Por qué aparece esa diferencia</summary>
+        <p>El cosinor ajusta una constante, un coseno y un seno por mínimos cuadrados. Para el FMM, se fija <var>α</var> = 0 y, para cada <var>ω</var> de 0,20 a 1 en pasos de 0,01, se ajustan una constante y los senos y cosenos de la fase deformada. Se conserva el ajuste de menor error. La malla contiene los valores de <var>ω</var> que generan la señal, de modo que el FMM puede recuperarla salvo redondeo numérico.</p>
+        <p>Al escribir <var>q</var> = (1 − <var>ω</var>) / (1 + <var>ω</var>), <var>z</var> = exp(<var>iθ</var>) y <var>η</var> = <var>Φ</var> − <var>β</var>, se obtiene la expansión</p>
+        <p class="ritmos-equation">exp(<var>iη</var>) = (<var>z</var> + <var>q</var>) / (1 + <var>qz</var>) = <var>q</var> + (1 − <var>q</var><sup>2</sup>)(<var>z</var> − <var>qz</var><sup>2</sup> + <var>q</var><sup>2</sup><var>z</var><sup>3</sup> − ⋯).</p>
+        <p>El armónico <var>k</var> de la señal tiene amplitud <var>A</var>(1 − <var>q</var><sup>2</sup>)<var>q</var><sup><var>k</var>−1</sup> para <var>k</var> ≥ 1. El cosinor recoge la constante y el primer armónico. Por ortogonalidad, cada armónico restante aporta al error cuadrático medio la mitad del cuadrado de su amplitud. Al sumar esa serie geométrica, la RECM del ciclo continuo es <var>Aq</var> √((1 − <var>q</var><sup>2</sup>) / 2).</p>
+        <p>Con <var>ω</var> = 0,35 y <var>A</var> = 10 da 2,984, igual al ajuste sobre 96 puntos al redondear. Con <var>ω</var> = 1, <var>q</var> = 0 y los dos ajustes coinciden. La comparación cuantifica el efecto de la forma de onda sobre el error de ajuste en esta simulación.</p>
+        <p>El cálculo del navegador y sus comprobaciones numéricas se pueden revisar y ejecutar localmente. <a href="./assets/ritmos-experimento.js">Código JavaScript</a> · <a href="./assets/ritmos-pruebas.cjs" download>Pruebas con Node.js</a></p>
+        <pre><code>node assets/ritmos-pruebas.cjs</code></pre>
+      </details>
+    </section>
+
+    <section class="ritmos-section" id="mmash-bloques" aria-labelledby="mmash-bloques-titulo">
+      <h2 id="mmash-bloques-titulo">Cosinor y FMM en bloques reservados de MMASH</h2>
+      <p>Esta extensión independiente analiza la frecuencia cardiaca <code>HR</code> de <code>Actigraph.csv</code>, una de las variables que el TFM combina en wMvFC. Compara el error al ajustar toda la jornada con el error al predecir cuatro bloques de seis horas reservados por turnos. Se incluyeron 21 de 22 participantes, con 1.886 de los 2.016 intervalos de cuarto de hora posibles en esas 21 jornadas. Una persona quedó fuera por cobertura insuficiente. <a href="https://physionet.org/content/mmash/1.0.0/">MMASH 1.0.0 en PhysioNet</a></p>
+
+      <table class="ritmos-result-table">
+        <caption>Media de la RECM por persona, en latidos por minuto (lpm)</caption>
+        <thead>
+          <tr><th scope="col">Evaluación</th><th scope="col">Cosinor</th><th scope="col">FMM</th><th scope="col">FMM − cosinor</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Jornada completa</th><td>9,47</td><td>7,43</td><td>−2,04</td></tr>
+          <tr><th scope="row">Bloques reservados</th><td>12,53</td><td>17,48</td><td>+4,95</td></tr>
+        </tbody>
+      </table>
+      <p>El FMM redujo el error de ajuste a la jornada completa en las 21 personas. En los bloques reservados, el cosinor tuvo menor RECM en 14 personas y el FMM en 7. La diferencia mediana pareada fue de +1,11 lpm (FMM menos cosinor). El resultado describe la reconstrucción de tramos de una misma jornada y depende de la cobertura, los bloques y la malla de ajuste.</p>
+
+      <details class="ritmos-detail">
+        <summary>Protocolo y reproducción</summary>
+        <p>Se usa una ventana fija de 09:00 del día 1 a 09:00 del día 2 y se recodifica el día −29 como día 2, tal como hacen los scripts del TFM. Se promedian las lecturas positivas finitas de cada cuarto de hora con al menos 450 segundos válidos, y se usa la hora central del intervalo. Se requieren al menos 12 intervalos válidos en cada bloque. Los cuatro bloques se fijan por reloj en 09:00–15:00, 15:00–21:00, 21:00–03:00 y 03:00–09:00. La cobertura fue de 449, 495, 484 y 458 intervalos, respectivamente, de 504 posibles por bloque.</p>
+        <p>Ambos modelos tienen un periodo de 24 horas. Para FMM se prueban 48 posiciones de <var>α</var> separadas por 30 minutos y 18 valores de <var>ω</var> de 0,10 a 0,95 en pasos de 0,05, además del caso cosinor con <var>ω</var> = 1. En cada combinación se ajustan por mínimos cuadrados el intercepto y los coeficientes del seno y el coseno de la fase, con lo que <var>β</var> se estima libremente. En cada turno, el ajuste y la elección de la combinación usan solo los tres bloques de entrenamiento.</p>
+        <p>La raíz del error cuadrático medio (RECM) de cada persona se calcula reuniendo sus errores de los cuatro turnos. La tabla promedia esas RECM con el mismo peso por persona y resta los errores de ambos modelos de forma pareada. Para la jornada completa se mide el error sobre los mismos puntos usados para ajustar.</p>
+        <p>El script independiente verifica la huella del ZIP y usa la biblioteca estándar de Python. Publica únicamente agregados. <a href="./analisis/comparar_mmash.py" download>Descargar el script de la comparación</a> · <a href="https://physionet.org/files/mmash/1.0.0/MMASH.zip">Descargar el ZIP oficial de MMASH</a></p>
+        <pre><code>python comparar_mmash.py --self-test
+python comparar_mmash.py MMASH.zip</code></pre>
+      </details>
+    </section>
+
+    <section class="ritmos-section" id="reproducibilidad" aria-labelledby="reproducibilidad-titulo">
+      <h2 id="reproducibilidad-titulo">Comprobación con los datos públicos</h2>
+      <p>Un cálculo independiente sobre MMASH reproduce los resúmenes del cuestionario de matutinidad y vespertinidad (MEQ) de las tablas 16 y 17. Para 22 participantes, la media es 50,32, la desviación estándar muestral 7,03 y la mediana 49,50. Los umbrales de la Tabla 17 dan 2 cronotipos vespertinos, 16 intermedios y 4 matutinos. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=73">Tablas 16 y 17 (pp. 73–74)</a></p>
+      <p>La comprobación de la edad detecta una discrepancia descriptiva. Al incluir el valor 0 del archivo, la media (26,0 años) y la desviación estándar muestral (7,12) coinciden con la Tabla 1 al redondear, con un mínimo de 0 frente a los 20 años publicados. Con las 21 edades positivas, la media es 27,29, la desviación 4,21 y el rango 20–40 años. El contraste se limita a estos resúmenes. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content#page=31">Tabla 1 (p. 31)</a></p>
+      <p>El script usa la biblioteca estándar de Python, verifica la suma SHA-256 del archivo <code>MMASH.zip</code> y devuelve solo estadísticos agregados. <a href="./analisis/verificar_mmash.py" download>Descargar el script</a> · <a href="https://physionet.org/content/mmash/1.0.0/">Obtener MMASH 1.0.0</a></p>
+      <pre><code>python verificar_mmash.py MMASH.zip</code></pre>
+    </section>
+
+    <section class="ritmos-section ritmos-sources" aria-labelledby="fuentes-titulo">
+      <h2 id="fuentes-titulo">Fuentes</h2>
+      <ul>
+        <li>Cubero Gómez, M. (2024). <cite>Métodos paramétricos y no paramétricos en el análisis de señales oscilatorias de actividad diaria, sueño y ritmo cardíaco</cite>. Trabajo Fin de Máster en Matemáticas, Universidad de Valladolid. Tutoras Yolanda Larriba González e Itziar Fernández Martínez. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/5bba6605-3007-4e06-82ee-288aef74bd5f/content">Memoria completa en UVaDOC (PDF)</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</li>
+        <li>Rossi, A. et al. (2020). <cite>A Public Dataset of 24-h Multi-Levels Psycho-Physiological Responses in Young Healthy Adults</cite>. <a href="https://arpi.unipi.it/handle/11568/1057804">Artículo original en la Universidad de Pisa</a> · <a href="https://doi.org/10.13026/cerq-fc86">Conjunto MMASH 1.0.0</a>.</li>
+        <li>Rueda, C., Larriba, Y. y Peddada, S. D. (2019). <cite>Frequency Modulated Möbius Model Accurately Predicts Rhythmic Signals in Biological and Physical Sciences</cite>. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/ea22fef9-b97e-4b62-875d-593787a80196/content">Artículo original sobre FMM en UVaDOC (PDF)</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="./index.html">Volver al portafolio de Miguel Cubero Gómez</a>
+  </footer>
+</body>
+</html>

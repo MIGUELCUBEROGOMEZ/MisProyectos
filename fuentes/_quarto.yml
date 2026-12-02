@@ -1,0 +1,19 @@
+project:
+  type: default
+  output-dir: _vista
+  execute-dir: project
+  render:
+    - EDA.qmd
+    - clusters.qmd
+    - Rainprediction.qmd
+    - zumonaranjas.qmd
+    - TFG.qmd
+
+lang: es
+execute:
+  enabled: false
+format:
+  html:
+    toc: true
+    embed-resources: true
+    html-math-method: mathml

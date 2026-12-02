@@ -322,7 +322,7 @@ window.document.addEventListener("DOMContentLoaded", function (_event) {
                 return createElement(
                   "div",
                   { class: "search-result-header" },
-                  `${count} ${language["search-matching-documents-text"]}`
+                  `${count} ${(count === 1 && language["search-matching-document-text"]) || language["search-matching-documents-text"]}`
                 );
               } else {
                 return createElement(
