@@ -1,0 +1,258 @@
+.estudio-page :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  color: var(--charcoal);
+}
+
+.estudio-header .site-nav {
+  margin-left: auto;
+}
+
+.estudio-header .site-nav,
+.estudio-quick ul,
+.estudio-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+
+.estudio-header .site-nav a {
+  padding-block: .25rem;
+}
+
+.estudio-page #quarto-search:empty {
+  display: none;
+}
+
+.estudio-page #quarto-search .aa-DetachedSearchButton {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  width: auto;
+  min-height: 2.5rem;
+  padding-inline: .65rem;
+  color: var(--link);
+}
+
+.estudio-page #quarto-search .aa-DetachedSearchButton::after {
+  content: "Buscar";
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.estudio-page .aa-DetachedOverlay li.aa-Item[aria-selected="true"] .search-item,
+.estudio-page .aa-DetachedOverlay li.aa-Item[aria-selected="true"] mark.search-match {
+  background-color: var(--linen);
+  color: var(--charcoal);
+}
+
+.estudio-page .estudio-main {
+  width: min(56rem, 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding: clamp(1.75rem, 5vw, 3.75rem) 0 3rem;
+  min-width: 0;
+}
+
+.estudio-page .estudio-intro {
+  margin-bottom: 1.5rem;
+}
+
+.estudio-page .estudio-intro h1 {
+  max-width: 21ch;
+  margin: .35rem 0 .75rem;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 5.4vw, 3.9rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.estudio-lede {
+  max-width: 62ch;
+  margin-bottom: 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+}
+
+.estudio-summary {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  background: var(--linen);
+  border: 1px solid var(--ash);
+  border-inline-start: .35rem solid var(--teal);
+  border-radius: .65rem;
+}
+
+.estudio-main .estudio-summary h2,
+.estudio-main .estudio-related h2 {
+  margin: 0 0 .75rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.2rem;
+}
+
+.estudio-summary dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .4rem 1.2rem;
+  margin: 0;
+}
+
+.estudio-summary dt,
+.estudio-summary dd {
+  margin: 0;
+}
+
+.estudio-quick {
+  margin-block: 1.25rem .85rem;
+}
+
+.estudio-quick ul,
+.estudio-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.estudio-quick a {
+  display: inline-block;
+  padding: .4rem .7rem;
+  background: var(--lemon);
+  border-radius: .3rem;
+  font-weight: 650;
+}
+
+.estudio-index {
+  margin-bottom: 2.25rem;
+  border-block: 1px solid var(--ash);
+}
+
+.estudio-index summary {
+  padding-block: .65rem;
+  color: var(--link);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.estudio-index nav > ul {
+  margin-bottom: .85rem;
+}
+
+.estudio-index a {
+  display: inline-block;
+  padding-block: .15rem;
+}
+
+.estudio-main :is(section, [id]) {
+  scroll-margin-top: 1rem;
+}
+
+.estudio-main :is(h2, h3, h4, p, li) {
+  overflow-wrap: anywhere;
+}
+
+.estudio-main .header-section-number {
+  color: var(--link);
+}
+
+.estudio-main :is(pre, div.sourceCode, .estudio-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.estudio-table-wrap {
+  margin-block: .65rem 1.3rem;
+}
+
+.estudio-table-wrap table {
+  color: var(--charcoal);
+  margin-bottom: 0;
+}
+
+.estudio-table-wrap caption {
+  caption-side: top;
+  color: var(--charcoal);
+  font-weight: 650;
+}
+
+.estudio-table-wrap thead th {
+  background-color: var(--linen);
+  text-align: start;
+}
+
+.estudio-figure {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.estudio-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+}
+
+.estudio-figure > p {
+  margin-bottom: 0;
+}
+
+.estudio-figure-link {
+  display: inline-block;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+
+.estudio-figure figcaption,
+.estudio-main .estudio-note {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+.estudio-figure figcaption {
+  max-width: 68ch;
+  margin-top: .35rem;
+}
+
+.estudio-data,
+.estudio-related {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ash);
+  border-radius: .45rem;
+}
+
+.estudio-data {
+  border-inline-start: .3rem solid var(--coral);
+}
+
+.estudio-data-title {
+  margin-bottom: .45rem;
+  font-size: 1.15rem;
+}
+
+.estudio-related {
+  margin-top: 2.5rem;
+}
+
+.estudio-related li {
+  padding-block: .15rem;
+}
+
+@media (max-width: 40rem) {
+  .estudio-header .site-nav {
+    flex-basis: 100%;
+    margin-left: 0;
+    order: 1;
+  }
+
+  .estudio-summary dl {
+    display: block;
+  }
+
+  .estudio-summary dd + dt {
+    margin-top: .55rem;
+  }
+
+  .estudio-table-wrap table {
+    font-size: .9rem;
+  }
+}

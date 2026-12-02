@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mis Proyectos - 5&nbsp; Validación cruzada en diversos modelos</title>
+<title>Validación cruzada en compras de zumo de naranja | Miguel Cubero Gómez</title>
+<meta name="description" content="Una comparación de clasificadores para predecir qué marca de zumo se compró, Citrus Hill o Minute Maid.">
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -80,8 +81,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -89,7 +88,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <link href="./TFG.html" rel="next">
 <link href="./Rainprediction.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
@@ -99,14 +97,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
-  "type": "textbox",
+  "type": "overlay",
   "limit": 20,
   "language": {
     "search-no-results-text": "Sin resultados",
+    "search-matching-document-text": "documento encontrado",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar enlace de búsqueda",
     "search-hide-matches-text": "Ocultar coincidencias adicionales",
@@ -120,141 +119,82 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
+<link rel="stylesheet" href="./assets/portfolio.css">
+<link rel="stylesheet" href="./assets/estudios.css">
+<script src="./assets/estudios-busqueda.js" defer></script>
 </head>
 
-<body class="nav-sidebar floating">
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./zumonaranjas.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validación cruzada en diversos modelos</span></a></li></ol></nav>
-      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-      </a>
-      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
+<body class="estudio-page">
+<a class="skip-link" href="#quarto-document-content">Saltar al contenido</a>
+<header id="quarto-header" class="site-header estudio-header">
+  <a class="site-brand" href="./index.html">
+    <span class="site-brand-mark" aria-hidden="true"></span>
+    Miguel Cubero Gómez
+  </a>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a href="./index.html">Inicio</a>
+    <a href="./inferencia.html">Inferencia variacional</a>
+    <a href="./ritmos.html">Ritmos circadianos</a>
   </nav>
+  <div id="quarto-search" role="search" aria-label="Buscar en el portafolio"></div>
 </header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">Mis Proyectos</a> 
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Prólogo</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Análisis Exploratorio de Datos</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./clusters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Diversos tipos de clusterización</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./Rainprediction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Predicción de lluvia en Australia</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./zumonaranjas.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validación cruzada en diversos modelos</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./TFG.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">TFG</span></span></a>
-  </div>
-</li>
-    </ul>
-    </div>
+<div id="quarto-search-results"></div>
+
+<div id="quarto-content">
+<main class="site-main estudio-main content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="estudio-intro">
+  <p class="eyebrow">Aprendizaje supervisado</p>
+  <h1 class="title">Validación cruzada en compras de zumo de naranja</h1>
+  <p class="estudio-lede">Una comparación de clasificadores para predecir qué marca de zumo se compró, Citrus Hill o Minute Maid.</p>
+</header>
+
+<section class="portfolio-summary estudio-summary" aria-labelledby="resumen-portfolio-zumo">
+  <h2 id="resumen-portfolio-zumo" class="anchored">Resumen del proyecto</h2>
+  <dl>
+    <dt>Datos</dt>
+    <dd>1.070 compras del conjunto OJ de ISLR2. Los predictores incluyen tienda, precios, descuentos y fidelidad a la marca.</dd>
+    <dt>Métodos</dt>
+    <dd>Partición de entrenamiento y prueba, validación cruzada y comparación de ocho familias de clasificadores.</dd>
+    <dt>Resultados</dt>
+    <dd>Las salidas de prueba registran un 84,58 % de aciertos para la regresión logística y un 84,11 % para el análisis discriminante lineal. Son porcentajes redondeados de las proporciones publicadas.</dd>
+  </dl>
+</section>
+
+<nav class="estudio-quick" aria-label="Accesos dentro del estudio">
+  <ul>
+    <li><a href="#introducción">Datos y preparación</a></li>
+    <li><a href="#lda">Análisis discriminante lineal</a></li>
+    <li><a href="#regresión-logística">Regresión logística</a></li>
+    <li><a href="#adaboost">Comparación final</a></li>
+  </ul>
 </nav>
-<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Tabla de contenidos</h2>
+<details class="estudio-index" id="quarto-margin-sidebar">
+  <summary>Índice completo del estudio</summary>
+<nav id="TOC" aria-labelledby="toc-title">
+    <h2 id="toc-title" class="visually-hidden">Secciones del estudio</h2>
    
   <ul>
-  <li><a href="#en-qué-tienda-se-compraron-los-zumos" id="toc-en-qué-tienda-se-compraron-los-zumos" class="nav-link active" data-scroll-target="#en-qué-tienda-se-compraron-los-zumos"><span class="header-section-number">5.1</span> ¿En qué tienda se compraron los zumos?</a>
-  <ul class="collapse">
-  <li><a href="#introducción" id="toc-introducción" class="nav-link" data-scroll-target="#introducción"><span class="header-section-number">5.1.1</span> Introducción</a></li>
-  <li><a href="#lda" id="toc-lda" class="nav-link" data-scroll-target="#lda"><span class="header-section-number">5.1.2</span> LDA</a></li>
-  <li><a href="#qda" id="toc-qda" class="nav-link" data-scroll-target="#qda"><span class="header-section-number">5.1.3</span> QDA</a></li>
-  <li><a href="#knn" id="toc-knn" class="nav-link" data-scroll-target="#knn"><span class="header-section-number">5.1.4</span> KNN</a></li>
-  <li><a href="#regresión-logística" id="toc-regresión-logística" class="nav-link" data-scroll-target="#regresión-logística"><span class="header-section-number">5.1.5</span> Regresión logística</a></li>
-  <li><a href="#support-vector-machines" id="toc-support-vector-machines" class="nav-link" data-scroll-target="#support-vector-machines"><span class="header-section-number">5.1.6</span> Support vector machines</a></li>
-  <li><a href="#decision-trees" id="toc-decision-trees" class="nav-link" data-scroll-target="#decision-trees"><span class="header-section-number">5.1.7</span> Decision trees</a></li>
-  <li><a href="#random-forests" id="toc-random-forests" class="nav-link" data-scroll-target="#random-forests"><span class="header-section-number">5.1.8</span> Random forests</a></li>
-  <li><a href="#adaboost" id="toc-adaboost" class="nav-link" data-scroll-target="#adaboost"><span class="header-section-number">5.1.9</span> ADABOOST</a></li>
+  <li><a href="#en-qué-tienda-se-compraron-los-zumos" id="toc-en-qué-tienda-se-compraron-los-zumos"><span class="header-section-number">5.1</span> ¿Qué marca de zumo se compró?</a>
+  <ul>
+  <li><a href="#introducción" id="toc-introducción"><span class="header-section-number">5.1.1</span> Introducción</a></li>
+  <li><a href="#lda" id="toc-lda"><span class="header-section-number">5.1.2</span> LDA</a></li>
+  <li><a href="#qda" id="toc-qda"><span class="header-section-number">5.1.3</span> QDA</a></li>
+  <li><a href="#knn" id="toc-knn"><span class="header-section-number">5.1.4</span> KNN</a></li>
+  <li><a href="#regresión-logística" id="toc-regresión-logística"><span class="header-section-number">5.1.5</span> Regresión logística</a></li>
+  <li><a href="#support-vector-machines" id="toc-support-vector-machines"><span class="header-section-number">5.1.6</span> Support vector machines</a></li>
+  <li><a href="#decision-trees" id="toc-decision-trees"><span class="header-section-number">5.1.7</span> Decision trees</a></li>
+  <li><a href="#random-forests" id="toc-random-forests"><span class="header-section-number">5.1.8</span> Random forests</a></li>
+  <li><a href="#adaboost" id="toc-adaboost"><span class="header-section-number">5.1.9</span> ADABOOST</a></li>
   </ul></li>
   </ul>
 </nav>
-    </div>
-<!-- main -->
-<main class="content" id="quarto-document-content">
+</details>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Validación cruzada en diversos modelos</span></h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
-
-</header>
-
-<section class="portfolio-summary" aria-labelledby="resumen-portfolio-zumo">
-<h2 id="resumen-portfolio-zumo" class="anchored">Resumen del proyecto</h2>
-<dl>
-<dt>Objetivo</dt>
-<dd>Comparar modelos de clasificación para predecir en qué tienda se compraron zumos de naranja.</dd>
-<dt>Datos</dt>
-<dd>Datos comerciales de zumos con variables de precio, marca, promociones y características asociadas a la compra.</dd>
-<dt>Técnicas</dt>
-<dd>Validación cruzada, LDA, QDA, KNN, regresión logística, árboles, Random Forest y SVM.</dd>
-<dt>Resultado</dt>
-<dd>El proyecto permite comparar de forma práctica el rendimiento de varios clasificadores sobre el mismo problema.</dd>
-<dt>Mejora futura</dt>
-<dd>Añadir una tabla final con el ranking de modelos y explicar qué variables influyen más en la decisión.</dd>
-</dl>
-</section>
+<!-- Desarrollo y salidas del estudio original. Guía de mantenimiento en fuentes/README.md. -->
 
 <section id="en-qué-tienda-se-compraron-los-zumos" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="en-qué-tienda-se-compraron-los-zumos"><span class="header-section-number">5.1</span> ¿En qué tienda se compraron los zumos?</h2>
+<h2 data-number="5.1" class="anchored" data-anchor-id="en-qué-tienda-se-compraron-los-zumos"><span class="header-section-number">5.1</span> ¿Qué marca de zumo se compró?</h2>
 <section id="introducción" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="introducción"><span class="header-section-number">5.1.1</span> Introducción</h3>
 <p>Los datos contienen 1070 compras en las que el cliente compró Citrus Hill o Minute Maid Orange Juice. Se registran una serie de características del cliente y del producto. El objetivo del conjunto de datos es predecir qué zumo se compró.</p>
@@ -374,7 +314,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(OJ<span class="sc">$</span>PctDiscCH, <span class="at">main =</span> <span class="st">""</span>)</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(OJ<span class="sc">$</span>ListPriceDiff, <span class="at">main =</span> <span class="st">""</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<p><img src="zumonaranjas_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" width="672"></p>
+<figure class="estudio-figure">
+<a class="estudio-figure-link" href="./zumonaranjas_files/figure-html/unnamed-chunk-4-1.png" title="Ver el gráfico a tamaño completo"><img src="zumonaranjas_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" width="672" height="480" alt="Panel de histogramas de precios, descuentos, fidelidad a Citrus Hill y otras variables de las compras." loading="lazy" decoding="async"></a>
+<figcaption>Distribución de los atributos de OJ antes de codificar la tienda y la marca.</figcaption>
+</figure>
 </div>
 </div>
 <p>Fijandonos podemos observar caracteristicas de las variables Vemos como las distribuciones suelen estar concentradas en torno a un valor que destaca más que el resto.</p>
@@ -410,7 +353,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(OJ)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(correlation_matrix,<span class="at">method =</span> <span class="st">'square'</span>,<span class="at">type =</span> <span class="st">'upper'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<p><img src="zumonaranjas_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid" width="672"></p>
+<figure class="estudio-figure">
+<a class="estudio-figure-link" href="./zumonaranjas_files/figure-html/unnamed-chunk-8-1.png" title="Ver el gráfico a tamaño completo"><img src="zumonaranjas_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid" width="672" height="480" alt="Matriz triangular de correlaciones con recuadros más intensos en pares como precios de oferta y descuentos." loading="lazy" decoding="async"></a>
+<figcaption>Correlaciones tras codificar la marca y desglosar el identificador de tienda.</figcaption>
+</figure>
 </div>
 </div>
 <p>Ahora separamos nuestro conjunto de datos en datos de entrenamiento y de prueba.</p>
@@ -491,7 +437,10 @@ Error LDA: 0.1588785</code></pre>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>correlation_matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(training_setQDA)</span>
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(correlation_matrix,<span class="at">method =</span> <span class="st">'square'</span>,<span class="at">type =</span> <span class="st">'upper'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<p><img src="zumonaranjas_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" width="672"></p>
+<figure class="estudio-figure">
+<a class="estudio-figure-link" href="./zumonaranjas_files/figure-html/unnamed-chunk-12-1.png" title="Ver el gráfico a tamaño completo"><img src="zumonaranjas_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" width="672" height="480" alt="Matriz triangular de correlaciones para las variables que conserva el análisis discriminante cuadrático." loading="lazy" decoding="async"></a>
+<figcaption>Correlaciones entre las variables del conjunto de entrenamiento reducido para QDA.</figcaption>
+</figure>
 </div>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>listamodelos <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>listaprecisiones <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
@@ -881,6 +830,17 @@ Error AdaBoost: 0.2523364</code></pre>
 </section>
 </section>
 
+
+<nav id="quarto-sidebar" class="estudio-related" aria-labelledby="estudios-relacionados">
+  <h2 id="estudios-relacionados">Otros estudios del portafolio</h2>
+  <ul>
+    <li><a href="./EDA.html">Candidatos de Kepler</a></li>
+    <li><a href="./clusters.html">Segmentación de clientes</a></li>
+    <li><a href="./Rainprediction.html">Predicción de lluvia</a></li>
+    <li><a href="./TFG.html">TFG original</a></li>
+  </ul>
+</nav>
+
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1115,18 +1075,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="./Rainprediction.html" class="pagination-link">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Predicción de lluvia en Australia</span></span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="./TFG.html" class="pagination-link">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">TFG</span></span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 
 

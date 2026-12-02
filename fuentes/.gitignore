@@ -1,0 +1,10 @@
+/_vista/
+/.quarto/
+/_freeze/
+/datos/
+/*_files/
+/*.html
+/.RData
+/.Rhistory
+
+**/*.quarto_ipynb
