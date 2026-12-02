@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Caso de estudio del TFG de Miguel Cubero Gómez sobre inferencia variacional. Del análisis de imágenes a un explorador del ascenso por coordenadas.">
+  <title>Inferencia variacional | Miguel Cubero Gómez</title>
+  <link rel="stylesheet" href="./assets/portfolio.css">
+  <link rel="stylesheet" href="./assets/inferencia-estudio.css">
+  <script src="./assets/inferencia-cavi.js" defer></script>
+  <script src="./assets/inferencia-explorador.js" defer></script>
+</head>
+<body class="inferencia-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="site-brand" href="./index.html">
+      <span class="site-brand-mark" aria-hidden="true"></span>
+      Miguel Cubero Gómez
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="./index.html">Inicio</a>
+      <a href="./inferencia.html" aria-current="page">Inferencia variacional</a>
+      <a href="./ritmos.html">Ritmos circadianos</a>
+    </nav>
+  </header>
+
+  <main class="site-main inferencia-content" id="contenido" tabindex="-1">
+    <section class="inferencia-hero" aria-labelledby="titulo">
+      <div>
+        <p class="eyebrow">TFG · Universidad de Valladolid · 2023</p>
+        <h1 id="titulo">Inferencia <span>variacional</span></h1>
+        <p class="inferencia-question">¿Podemos distinguir una playa de un desierto usando solo el color de sus píxeles?</p>
+        <p>En mi TFG usé una mezcla de gaussianas para agrupar fotografías de paisajes. Para ajustar la mezcla hay que estimar a la vez el perfil típico de cada grupo y la pertenencia de cada imagen. La inferencia variacional convierte ese problema bayesiano en uno de optimización.</p>
+        <nav class="inferencia-nav" aria-label="En esta página">
+          <a href="#imagenes">Caso original</a>
+          <a href="#metodo">Derivación</a>
+          <a class="inferencia-action" href="#explorador">Probar el explorador CAVI</a>
+          <a href="#fuentes">Fuentes</a>
+        </nav>
+      </div>
+      <figure class="inferencia-figure inferencia-original">
+        <img src="./imagenes/3hist1img.png" width="460" height="610" alt="Fotografía de una playa con dunas. Debajo, tres histogramas muestran la frecuencia de intensidades en los canales rojo, verde y azul.">
+        <figcaption>Una imagen y sus histogramas RGB. Figura original de <cite>Inferencia variacional</cite>, § 5.3, figura 13. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=40">PDF, p. 40</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="inferencia-section" id="imagenes" aria-labelledby="imagenes-titulo">
+      <div class="inferencia-prose">
+        <h2 id="imagenes-titulo">De los píxeles a cuatro perfiles</h2>
+        <p>El ejemplo original usó fotografías de playas, desiertos, bosques y glaciares del conjunto <cite lang="en">Landscape Recognition</cite> de Kaggle. La memoria describe 8&nbsp;000 imágenes de entrenamiento y 400 de prueba. Cada imagen se representa por tres histogramas de intensidades, en orden rojo, verde y azul. El apéndice recorta o rellena con ceros cada histograma hasta tener 100 entradas. Los vectores de 300 entradas se estandarizan por columnas y se ajustan con una mezcla de cuatro gaussianas. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=38">TFG, § 5.3, pp. 38–42 y apéndice A.3, pp. 56–63</a>.</p>
+      </div>
+      <div class="inferencia-evidence">
+        <figure class="inferencia-figure">
+          <a href="./imagenes/4Histogramas.png" aria-label="Abrir a tamaño completo los cuatro perfiles de la figura 14">
+            <img src="./imagenes/4Histogramas.png" width="950" height="498" loading="lazy" alt="Cuatro paneles con perfiles distintos de 300 valores. Cada panel muestra tres tramos, uno por canal de color, con valores positivos y negativos.">
+          </a>
+          <figcaption>Cuatro medias en el espacio de histogramas estandarizados. El eje horizontal recorre las 300 entradas del vector RGB y el vertical muestra el valor de la media ajustada en cada entrada. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=41">Figura 14 del TFG, p. 41</a>.</figcaption>
+        </figure>
+        <div>
+          <table class="inferencia-table" aria-describedby="nota-tabla">
+            <caption>Asignaciones transcritas del TFG, p. 41</caption>
+            <thead>
+              <tr><th scope="col">Paisaje</th><th scope="col">Grupo 1</th><th scope="col">Grupo 2</th><th scope="col">Grupo 3</th><th scope="col">Grupo 4</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Playa</th><td>6</td><td>53</td><td>11</td><td>34</td></tr>
+              <tr><th scope="row">Desierto</th><td>4</td><td>43</td><td>5</td><td>48</td></tr>
+              <tr><th scope="row">Bosque</th><td>12</td><td>9</td><td>71</td><td>7</td></tr>
+              <tr><th scope="row">Glaciar</th><td>79</td><td>6</td><td>10</td><td>5</td></tr>
+            </tbody>
+          </table>
+          <p class="inferencia-table-note" id="nota-tabla">La suma de los valores impresos es 403. El texto describe 400 imágenes de prueba, por lo que la tabla se lee como un resultado descriptivo.</p>
+        </div>
+      </div>
+      <div class="inferencia-prose">
+        <p>El bosque se concentra en el grupo 3 y el glaciar en el grupo 1. Las playas y los desiertos se reparten sobre todo entre los grupos 2 y 4. Los histogramas registran cuánto hay de cada intensidad, pero pierden la ubicación de los píxeles. Así, un cielo azul o una extensión de arena pueden producir perfiles parecidos en paisajes distintos. Los números de grupo son intercambiables.</p>
+        <details class="inferencia-note">
+          <summary>Cómo se asignaron las imágenes de prueba</summary>
+          <p>El apéndice A.3 asigna cada imagen de prueba a la media más próxima por distancia euclídea, tras estandarizar por separado la matriz de prueba (p. 62). Los intervalos de recuento de la p. 63 comparten los límites inclusivos 100, 200 y 300 y permiten contar dos veces las observaciones en esas posiciones.</p>
+          <p>La memoria presenta la figura 14 tras 30 iteraciones (p. 40). La llamada impresa en el apéndice fija 1&nbsp;500 (p. 60) y su actualización de las asignaciones conserva el término <var>2s</var><sub>k</sub><sup>2</sup> del caso bidimensional. Para una gaussiana variacional con covarianza <var>s</var><sub>k</sub><sup>2</sup><var>I</var> en <var>d</var> dimensiones, el término correspondiente es <var>d s</var><sub>k</sub><sup>2</sup>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="inferencia-section" id="metodo" aria-labelledby="metodo-titulo">
+      <div class="inferencia-prose">
+        <h2 id="metodo-titulo">De la posterior al ascenso por coordenadas</h2>
+        <h3>El ELBO y el sentido de la KL</h3>
+        <p>Fijemos los datos <var>x</var>. Las incógnitas <var>z</var> reúnen las asignaciones y las medias. La posterior es <var>p</var>(<var>z</var> | <var>x</var>) = <var>p</var>(<var>x</var>, <var>z</var>) / <var>p</var>(<var>x</var>). En una mezcla con <var>K</var> componentes y <var>n</var> observaciones, calcular la densidad marginal <var>p</var>(<var>x</var>) por enumeración requiere sumar sobre <var>K</var><sup><var>n</var></sup> asignaciones.</p>
+        <p>Si 0 &lt; <var>p</var>(<var>x</var>) &lt; ∞ y la divergencia de Kullback–Leibler es finita, sustituimos la posterior por la regla de Bayes dentro de D<sub>KL</sub>(<var>q</var> ‖ <var>p</var>(· | <var>x</var>)) = E<sub><var>q</var></sub>[log(<var>q</var>(<var>z</var>) / <var>p</var>(<var>z</var> | <var>x</var>))]. Al sacar la constante log <var>p</var>(<var>x</var>) de la esperanza obtenemos la identidad.</p>
+        <div class="inferencia-formula">
+          <div>ℒ(<var>q</var>) = E<sub><var>q</var></sub>[log(<var>p</var>(<var>x</var>, <var>z</var>) / <var>q</var>(<var>z</var>))]</div>
+          <div>log <var>p</var>(<var>x</var>) = ℒ(<var>q</var>) + D<sub>KL</sub>(<var>q</var> ‖ <var>p</var>(· | <var>x</var>))</div>
+        </div>
+        <p>La esperanza se toma bajo <var>q</var>. Si <var>q</var> asigna masa a un conjunto de probabilidad posterior nula, esa KL es infinita y la cota vale −∞ en sentido extendido. Como D<sub>KL</sub> ≥ 0, ℒ acota por debajo el logaritmo de la evidencia, con igualdad si ambas distribuciones coinciden. De ahí el nombre ELBO (<i lang="en">evidence lower bound</i>). Para un modelo y unos datos fijos, maximizar ℒ equivale a minimizar esa KL. Cuando las dos esperanzas son finitas, ℒ también se escribe como E<sub><var>q</var></sub>[log <var>p</var>(<var>x</var>, <var>z</var>)] − E<sub><var>q</var></sub>[log <var>q</var>(<var>z</var>)]. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=11">TFG, § 2.1, pp. 11–12</a>.</p>
+
+        <h3>El óptimo de una coordenada</h3>
+        <p>La familia de campo medio impone <var>q</var>(<var>z</var>) = ∏<sub><var>j</var></sub> <var>q</var><sub><var>j</var></sub>(<var>z</var><sub><var>j</var></sub>). Para actualizar un factor se mantienen fijos todos los demás, cuyo producto escribimos <var>q</var><sub>−<var>j</var></sub>. Sea <var>f</var><sub><var>j</var></sub>(<var>z</var><sub><var>j</var></sub>) = E<sub><var>q</var><sub>−<var>j</var></sub></sub>[log <var>p</var>(<var>x</var>, <var>z</var>)]. Cuando las esperanzas de la descomposición son finitas, la parte de ℒ que depende de <var>q</var><sub><var>j</var></sub> es E<sub><var>q</var><sub><var>j</var></sub></sub>[<var>f</var><sub><var>j</var></sub> − log <var>q</var><sub><var>j</var></sub>]. Si 0 &lt; <var>Z</var><sub><var>j</var></sub> &lt; ∞, normalizar la exponencial de <var>f</var><sub><var>j</var></sub> permite escribir ℒ como una constante menos una KL.</p>
+        <div class="inferencia-formula">
+          <div><var>Z</var><sub><var>j</var></sub> = ∫ exp(<var>f</var><sub><var>j</var></sub>(<var>u</var>)) d<var>u</var></div>
+          <div><var>q</var><sub><var>j</var></sub><sup>∗</sup>(<var>z</var><sub><var>j</var></sub>) = exp(<var>f</var><sub><var>j</var></sub>(<var>z</var><sub><var>j</var></sub>)) / <var>Z</var><sub><var>j</var></sub></div>
+          <div>ℒ(<var>q</var>) = const. + log <var>Z</var><sub><var>j</var></sub> − D<sub>KL</sub>(<var>q</var><sub><var>j</var></sub> ‖ <var>q</var><sub><var>j</var></sub><sup>∗</sup>)</div>
+        </div>
+        <p>La integral se reemplaza por una suma para una variable discreta. La KL se anula al elegir el factor normalizado, siempre que pertenezca a la familia admitida. El ascenso por coordenadas (CAVI) repite estos pasos. Cada actualización exacta mantiene o eleva ℒ. La inicialización puede llevar a distintos puntos fijos y la factorización pierde dependencias entre las asignaciones y las medias. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=13">TFG, § 3, pp. 13–19</a>.</p>
+      </div>
+
+      <div class="inferencia-prose">
+        <h3>Qué mostraron las mezclas del TFG</h3>
+        <ul class="inferencia-applications">
+          <li><strong>Una dimensión.</strong> Se simularon 1&nbsp;000 observaciones de cinco gaussianas de varianza unitaria. En la figura 3, las dos medias generadoras centrales son 4,624939 y 4,660598, mientras que las estimadas son 4,306162 y 4,950129. Son valores transcritos de una simulación con dos componentes muy solapados. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=29">TFG, § 5.1, pp. 27–31, figura 3 en p. 29</a>.</li>
+          <li><strong>Dos dimensiones.</strong> El TFG volvió a simular 1&nbsp;000 observaciones y cinco grupos. Las figuras muestran las medias ajustadas tras 5, 20 y 50 iteraciones y una comparación visual con <i lang="en">k</i>-medias en esa muestra. El ajuste pasa de estimar medias escalares a estimar vectores, como en el ejemplo RGB. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=31">TFG, § 5.2, pp. 31–38</a>.</li>
+        </ul>
+        <aside class="inferencia-note" aria-labelledby="diagnostico-titulo">
+          <h3 id="diagnostico-titulo">El diagnóstico de convergencia publicado</h3>
+          <p>Las figuras 4 y 5 muestran el diagnóstico del programa en R. El programa usa las actualizaciones unidimensionales de CAVI. En la función <code>ELBO</code> del apéndice A.1 se duplica el término cruzado <var>x</var><sub><var>i</var></sub><var>m</var><sub><var>k</var></sub> y se invierten los signos de las entropías gaussiana y categórica. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=50">TFG, apéndice A.1, pp. 50–51, líneas 32–38</a>.</p>
+          <p>Con un dato <var>x</var> = 0, dos factores gaussianos idénticos y fijos, y pesos iguales, cambiar las responsabilidades de (0,9 y 0,1) a (0,5 y 0,5) deja fija la esperanza de log <var>p</var>(<var>x</var>, <var>z</var>). La entropía categórica pasa de −0,9 log 0,9 − 0,1 log 0,1 a log 2. El ELBO gana 0,368064207 nats y el diagnóstico publicado pierde la misma cantidad. La prueba numérica de esta página comprueba ese paso.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="inferencia-section" id="explorador" aria-labelledby="explorador-titulo">
+      <div class="inferencia-prose">
+        <p class="eyebrow">Simulación nueva · datos sintéticos</p>
+        <h2 id="explorador-titulo">Explorador CAVI</h2>
+        <p>Simula 100 observaciones de dos gaussianas con pesos iguales y varianza unitaria. La separación <var>δ</var> fija las medias generadoras en −<var>δ</var>/2 y +<var>δ</var>/2. Con la misma semilla se conservan las etiquetas generadoras y el ruido. Fija la semilla y la separación para comparar las dos inicializaciones sobre los mismos datos.</p>
+      </div>
+
+      <div class="inferencia-workbench" id="cavi-interactivo" hidden>
+        <form id="cavi-controles" class="inferencia-controls" aria-label="Parámetros de la simulación">
+          <div>
+            <label for="cavi-separacion">Separación de las medias <output id="cavi-separacion-valor" for="cavi-separacion">4</output></label>
+            <input id="cavi-separacion" type="range" min="0" max="8" step="0.5" value="4">
+            <div class="inferencia-range-ends" aria-hidden="true"><span>0</span><span>8</span></div>
+          </div>
+          <div>
+            <label for="cavi-inicio">Medias iniciales</label>
+            <select id="cavi-inicio">
+              <option value="separated">Separadas (−1 y 1)</option>
+              <option value="coincident">Coincidentes (0 y 0)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cavi-semilla">Semilla de los datos</label>
+            <input id="cavi-semilla" type="number" value="2023" min="0" max="4294967295" step="1" required>
+          </div>
+          <button class="inferencia-action" type="submit">Ejecutar CAVI</button>
+        </form>
+
+        <p class="inferencia-run-summary" id="cavi-estado" role="status"></p>
+        <div class="inferencia-charts">
+          <figure class="inferencia-chart">
+            <h3>ELBO por barrido</h3>
+            <canvas id="cavi-elbo" role="img" aria-label="Gráfica del ELBO por barrido" aria-describedby="cavi-leyenda-elbo"></canvas>
+            <figcaption id="cavi-leyenda-elbo">El barrido 0 corresponde a los factores iniciales. Cada barrido actualiza las asignaciones y después las medias. El cálculo incluye las constantes del modelo y usa logaritmos naturales, de modo que la unidad es el nat.</figcaption>
+          </figure>
+          <figure class="inferencia-chart">
+            <h3>Responsabilidades finales</h3>
+            <canvas id="cavi-asignaciones" role="img" aria-label="Gráfica de la probabilidad variacional del componente 1 por observación" aria-describedby="cavi-leyenda-asignaciones"></canvas>
+            <figcaption id="cavi-leyenda-asignaciones">Cada punto muestra una observación y su probabilidad variacional de pertenecer al componente 1. La del componente 2 es el complemento. Cerca de 0,5 la asignación es ambigua.</figcaption>
+          </figure>
+        </div>
+
+        <table class="inferencia-table inferencia-component-table">
+          <caption>Factores gaussianos al final del ajuste</caption>
+          <thead>
+            <tr><th scope="col">Componente</th><th scope="col">Media de <var>q</var></th><th scope="col">Varianza de <var>q</var></th><th scope="col">Suma de responsabilidades</th></tr>
+          </thead>
+          <tbody id="cavi-componentes"></tbody>
+        </table>
+
+        <details class="inferencia-note">
+          <summary>Consultar todos los valores calculados</summary>
+          <div class="inferencia-result-tables">
+            <div class="inferencia-table-scroll" tabindex="0" role="region" aria-labelledby="cavi-serie-titulo">
+              <table class="inferencia-table">
+                <caption id="cavi-serie-titulo">Serie del ELBO, en nats</caption>
+                <thead><tr><th scope="col">Barrido</th><th scope="col">ELBO</th><th scope="col">Cambio</th></tr></thead>
+                <tbody id="cavi-serie"></tbody>
+              </table>
+            </div>
+            <div class="inferencia-table-scroll" tabindex="0" role="region" aria-labelledby="cavi-datos-titulo">
+              <table class="inferencia-table">
+                <caption id="cavi-datos-titulo">Datos y responsabilidades, con redondeo</caption>
+                <thead><tr><th scope="col">Dato</th><th scope="col"><var>x</var><sub><var>i</var></sub></th><th scope="col"><var>φ</var><sub><var>i</var>1</sub></th><th scope="col"><var>φ</var><sub><var>i</var>2</sub></th></tr></thead>
+                <tbody id="cavi-datos"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+      <noscript><p class="inferencia-note">El explorador necesita JavaScript. El modelo, un resultado reproducible y el código de comprobación aparecen a continuación.</p></noscript>
+
+      <div class="inferencia-prose">
+        <p class="inferencia-example"><strong>Resultado reproducible.</strong> Con separación 4 y semilla 2023, el inicio separado alcanza un ELBO de −213,750486 nats en 9 barridos. Con los mismos datos, el inicio coincidente se detiene en 2 barridos con −370,117108 nats. En el segundo ajuste, ambas medias siguen juntas y cada dato conserva la responsabilidad 0,5. El ELBO puede estabilizarse en una solución de peor cota.</p>
+
+        <h3>Modelo y actualizaciones del explorador</h3>
+        <p>El ajuste usa el modelo unidimensional del TFG con dos componentes, varianza de observación unitaria y varianza a priori <var>τ</var><sup>2</sup> = 4. Las medias y las etiquetas latentes son independientes a priori. Cada observación se genera de forma independiente dadas las medias y su etiqueta. El algoritmo recibe solo las observaciones y estima sus propios factores. <a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content#page=21">TFG, § 1.1, pp. 5–6 y § 5, pp. 21–26</a>.</p>
+        <div class="inferencia-formula">
+          <div><var>μ</var><sub><var>k</var></sub> ∼ N(0, <var>τ</var><sup>2</sup>), <var>k</var> ∈ {1, 2}</div>
+          <div><var>c</var><sub><var>i</var></sub> ∼ Categórica(½, ½)</div>
+          <div><var>x</var><sub><var>i</var></sub> | <var>c</var><sub><var>i</var></sub> = <var>k</var>, <var>μ</var> ∼ N(<var>μ</var><sub><var>k</var></sub>, 1)</div>
+        </div>
+        <p>En <var>q</var>, cada <var>μ</var><sub><var>k</var></sub> tiene un factor N(<var>m</var><sub><var>k</var></sub>, <var>s</var><sub><var>k</var></sub><sup>2</sup>) y cada <var>c</var><sub><var>i</var></sub> un factor categórico con probabilidades <var>φ</var><sub><var>ik</var></sub>. Para el factor categórico, la esperanza de la distancia al cuadrado es (<var>x</var><sub><var>i</var></sub> − <var>m</var><sub><var>k</var></sub>)<sup>2</sup> + <var>s</var><sub><var>k</var></sub><sup>2</sup>. Al completar el cuadrado del factor gaussiano, la precisión viene del término cuadrático y la suma de datos ponderada del lineal.</p>
+        <div class="inferencia-formula">
+          <div><var>φ</var><sub><var>ik</var></sub> ∝ exp(−½[(<var>x</var><sub><var>i</var></sub> − <var>m</var><sub><var>k</var></sub>)<sup>2</sup> + <var>s</var><sub><var>k</var></sub><sup>2</sup>])</div>
+          <div><var>s</var><sub><var>k</var></sub><sup>2</sup> = (1/<var>τ</var><sup>2</sup> + ∑<sub><var>i</var></sub> <var>φ</var><sub><var>ik</var></sub>)<sup>−1</sup></div>
+          <div><var>m</var><sub><var>k</var></sub> = <var>s</var><sub><var>k</var></sub><sup>2</sup> ∑<sub><var>i</var></sub> <var>φ</var><sub><var>ik</var></sub> <var>x</var><sub><var>i</var></sub></div>
+        </div>
+        <p>Las probabilidades se normalizan de forma que ∑<sub><var>k</var></sub> <var>φ</var><sub><var>ik</var></sub> = 1 para cada dato. Ambos inicios usan <var>s</var><sub><var>k</var></sub><sup>2</sup> = <var>τ</var><sup>2</sup> y <var>φ</var><sub><var>ik</var></sub> = ½. El criterio de parada es un cambio absoluto del ELBO de como máximo 10<sup>−8</sup> nats entre barridos, con un límite de 200 barridos.</p>
+
+        <details class="inferencia-note">
+          <summary>Expresión del ELBO que usa el programa</summary>
+          <p>Sea <var>Q</var><sub><var>k</var></sub> la normal variacional de la media <var>μ</var><sub><var>k</var></sub> y <var>P</var><sub><var>k</var></sub> su normal a priori. El ELBO suma los logaritmos esperados del peso de mezcla y de la verosimilitud normal, añade la entropía categórica y resta la KL de cada media a su distribución a priori.</p>
+          <div class="inferencia-formula">
+            <div>ℒ = −<var>n</var> log 2 − (<var>n</var>/2) log(2π)</div>
+            <div>− ½ ∑<sub><var>i</var>,<var>k</var></sub> <var>φ</var><sub><var>ik</var></sub> [(<var>x</var><sub><var>i</var></sub> − <var>m</var><sub><var>k</var></sub>)<sup>2</sup> + <var>s</var><sub><var>k</var></sub><sup>2</sup>]</div>
+            <div>− ∑<sub><var>i</var>,<var>k</var></sub> <var>φ</var><sub><var>ik</var></sub> log <var>φ</var><sub><var>ik</var></sub> − ∑<sub><var>k</var></sub> D<sub>KL</sub>(<var>Q</var><sub><var>k</var></sub> ‖ <var>P</var><sub><var>k</var></sub>)</div>
+          </div>
+          <p>Se usa el convenio 0 log 0 = 0. Al cambiar la semilla o la separación cambia la muestra y, por tanto, también cambia el logaritmo de la evidencia que acota el ELBO. Compara valores de inicializaciones distintas sobre la misma muestra.</p>
+        </details>
+
+        <h3>Comprobación reproducible</h3>
+        <p>El generador de la simulación es congruencial de 32 bits y obtiene el ruido normal con Box–Muller. La prueba usa el mismo núcleo que la página. Comprueba que las responsabilidades suman uno, que el ELBO se conserva al permutar los índices y que se mantiene o aumenta de un barrido al siguiente, salvo por redondeo.</p>
+        <p>Para un solo dato, integrar las medias da <var>x</var><sub>1</sub> ∼ N(0, 1 + <var>τ</var><sup>2</sup>). Dada la etiqueta, una media tiene la posterior normal conjugada y la otra conserva su prior. Esto permite calcular por separado log <var>p</var>(<var>x</var><sub>1</sub>) y la KL exacta de ese ajuste. La prueba verifica que su diferencia coincide con el ELBO y reproduce el contraejemplo de entropía.</p>
+
+        <details class="inferencia-note" id="evidencia-exacta">
+          <summary>Comparar el ELBO con la evidencia exacta</summary>
+          <p>Este ejemplo usa cuatro datos fijos, <var>x</var> = (−2, −1, 1, 2), con el mismo modelo del explorador. Los dos componentes tienen pesos iguales, varianza de observación 1 y medias con distribuciones a priori independientes N(0, 4).</p>
+          <p>Para cada etiquetado <var>c</var>, el grupo <var>I</var><sub><var>k</var></sub> contiene los índices asignados al componente <var>k</var>. Escribimos <var>n</var><sub><var>k</var></sub> para su tamaño, <var>S</var><sub><var>k</var></sub> para la suma de sus datos y <var>R</var><sub><var>k</var></sub> para la suma de sus cuadrados. Al completar el cuadrado en la media <var>μ</var><sub><var>k</var></sub>, la precisión es <var>n</var><sub><var>k</var></sub> + 1/<var>τ</var><sup>2</sup>. Integrar esa gaussiana da la contribución logarítmica <var>L</var><sub><var>k</var></sub> del grupo.</p>
+          <div class="inferencia-formula">
+            <div><var>L</var><sub><var>k</var></sub> = −(<var>n</var><sub><var>k</var></sub>/2) log(2π) − ½ log(1 + <var>n</var><sub><var>k</var></sub><var>τ</var><sup>2</sup>)</div>
+            <div>− ½ [<var>R</var><sub><var>k</var></sub> − <var>τ</var><sup>2</sup><var>S</var><sub><var>k</var></sub><sup>2</sup> / (1 + <var>n</var><sub><var>k</var></sub><var>τ</var><sup>2</sup>)]</div>
+          </div>
+          <p>Un grupo vacío aporta <var>L</var><sub><var>k</var></sub> = 0. Para <var>c</var> = (1, 1, 2, 2), los dos grupos tienen dos datos y suma de cuadrados 5. Sus sumas son −3 y 3, de modo que cada grupo aporta −3,436489. Añadiendo el logaritmo del peso a priori del etiquetado, −4 log 2, resulta log <var>p</var>(<var>x</var>, <var>c</var>) ≈ −9,645567.</p>
+          <p>El programa calcula el logaritmo conjunto <var>a</var><sub><var>c</var></sub> = <var>L</var><sub>1</sub> + <var>L</var><sub>2</sub> − <var>n</var> log 2 para los 2<sup><var>n</var></sup> etiquetados. Para sumar con estabilidad numérica, resta el máximo <var>M</var> = max<sub><var>c</var></sub> <var>a</var><sub><var>c</var></sub> antes de exponenciar.</p>
+          <div class="inferencia-formula">
+            <div>log <var>p</var>(<var>x</var>) = <var>M</var> + log ∑<sub><var>c</var></sub> exp(<var>a</var><sub><var>c</var></sub> − <var>M</var>)</div>
+            <div><var>P</var>(<var>c</var> | <var>x</var>) = exp(<var>a</var><sub><var>c</var></sub> − log <var>p</var>(<var>x</var>))</div>
+          </div>
+          <p>Al sumar los 16 etiquetados obtenemos log <var>p</var>(<var>x</var>) ≈ −8,525336 nats. La diferencia entre ese valor y el ELBO de cada ajuste es la KL a la posterior completa. Sumando las probabilidades de los etiquetados en los que coinciden las dos primeras etiquetas se obtiene <var>P</var>(<var>c</var><sub>1</sub> = <var>c</var><sub>2</sub> | <var>x</var>) ≈ 0,823953.</p>
+          <table class="inferencia-table">
+            <caption>Ajustes CAVI sobre los cuatro datos, cifras redondeadas</caption>
+            <thead><tr><th scope="col">Medida</th><th scope="col">Inicio separado</th><th scope="col">Inicio coincidente</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ELBO (nats)</th><td>−9,489939</td><td>−10,872979</td></tr>
+              <tr><th scope="row">Brecha (nats)</th><td>0,964603</td><td>2,347643</td></tr>
+              <tr><th scope="row"><var>q</var>(<var>c</var><sub>1</sub> = <var>c</var><sub>2</sub>)</th><td>0,919237</td><td>0,500000</td></tr>
+            </tbody>
+          </table>
+          <p>Intercambiar 1 y 2 conserva el peso de cada etiquetado. Por simetría, cada observación tiene probabilidad posterior ½ de llevar cualquiera de los dos nombres. La muestra aporta información sobre si dos observaciones comparten componente, un suceso que se conserva al intercambiar los nombres. En campo medio, su probabilidad es ∑<sub><var>k</var></sub> <var>φ</var><sub>1<var>k</var></sub><var>φ</var><sub>2<var>k</var></sub>. El inicio coincidente deja cada <var>φ</var> en ½ y da una coasignación de ½. El inicio separado reduce la brecha y estima la coasignación por encima de la referencia exacta.</p>
+          <p>La prueba comprueba que los 16 pesos posteriores suman uno y que cada etiquetado pesa lo mismo que su complemento. También contrasta la evidencia enumerada con fórmulas independientes para uno y dos datos.</p>
+        </details>
+
+        <p>Desde la raíz del repositorio, ejecuta <code class="inferencia-command">node assets/inferencia-validacion.cjs</code>.</p>
+        <ul class="inferencia-source-links">
+          <li><a href="./assets/inferencia-cavi.js">Núcleo de cálculo en JavaScript</a></li>
+          <li><a href="./assets/inferencia-validacion.cjs" download>Prueba numérica para Node.js</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="inferencia-section" id="fuentes" aria-labelledby="fuentes-titulo">
+      <div class="inferencia-prose">
+        <h2 id="fuentes-titulo">Fuentes y material de estudio</h2>
+        <p>Miguel Cubero Gómez (2023). <cite>Inferencia variacional</cite>. Trabajo de Fin de Grado en Matemáticas, Universidad de Valladolid. Dirigido por Eustasio del Barrio Tellado.</p>
+        <ul class="inferencia-source-links">
+          <li><a href="https://uvadoc.uva.es/server/api/core/bitstreams/bbc14988-6c15-4ec2-a626-a3cbeb34916e/content">Memoria oficial del TFG en PDF</a></li>
+          <li><a href="https://uvadoc.uva.es/handle/10324/63175">Ficha del trabajo en UVaDOC</a></li>
+          <li><a href="./TFG.html">Capítulo completo de estudio, con derivaciones y código en R</a></li>
+          <li><a href="./fuentes/TFG.qmd" download>Descargar la fuente editable del capítulo en Quarto</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="./index.html">Volver al inicio</a>
+  </footer>
+</body>
+</html>

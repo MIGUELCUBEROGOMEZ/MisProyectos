@@ -1,0 +1,415 @@
+.inferencia-content {
+  padding-block-start: clamp(1.25rem, 3.5vw, 2.75rem);
+}
+
+.inferencia-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--ash);
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, #f2f5ed, #dbeae4);
+}
+
+.inferencia-hero h1 {
+  margin: 0.5rem 0 1.15rem;
+  font: 400 clamp(2.55rem, 6.4vw, 6rem) / 0.96 var(--serif);
+  letter-spacing: -0.055em;
+}
+
+.inferencia-hero h1 span {
+  display: block;
+  color: var(--link);
+  font-style: italic;
+}
+
+.inferencia-hero .inferencia-question {
+  margin: 0 0 0.75rem;
+  max-width: 34ch;
+  font-size: clamp(1.12rem, 2.3vw, 1.48rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.inferencia-hero p {
+  max-width: 57ch;
+}
+
+.inferencia-nav,
+.inferencia-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  font-weight: 650;
+}
+
+.inferencia-nav {
+  margin-top: 1.6rem;
+  font-size: 0.9rem;
+}
+
+.inferencia-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--link);
+  border-radius: 0.45rem;
+  color: var(--paper);
+  background: var(--link);
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.inferencia-action:hover {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+}
+
+.inferencia-figure {
+  min-width: 0;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.inferencia-figure img {
+  margin-inline: auto;
+}
+
+.inferencia-figure a:has(img) {
+  display: block;
+}
+
+.inferencia-original {
+  width: min(100%, 22.25rem);
+  justify-self: center;
+}
+
+.inferencia-content figcaption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.inferencia-section {
+  padding-block: clamp(2.25rem, 5vw, 4.25rem);
+  scroll-margin-block-start: 0.5rem;
+}
+
+.inferencia-section + .inferencia-section {
+  border-top: 1px solid var(--rule);
+}
+
+.inferencia-prose {
+  max-width: 77ch;
+}
+
+.inferencia-section h2 {
+  margin: 0 0 1.15rem;
+  font: 400 clamp(1.95rem, 4.1vw, 3.45rem) / 1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+
+.inferencia-section .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.inferencia-section h3 {
+  margin-block: 1.8rem 0.65rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.inferencia-prose p {
+  margin: 0 0 1rem;
+}
+
+.inferencia-evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: start;
+  margin-block: 1.5rem;
+}
+
+.inferencia-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.inferencia-table caption {
+  padding-bottom: 0.55rem;
+  color: var(--charcoal);
+  font-weight: 700;
+  text-align: left;
+}
+
+.inferencia-table th,
+.inferencia-table td {
+  padding: 0.48rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.inferencia-table th:first-child {
+  text-align: left;
+}
+
+.inferencia-table thead th {
+  color: var(--charcoal);
+  background: var(--linen);
+  vertical-align: bottom;
+  overflow-wrap: anywhere;
+}
+
+.inferencia-table tbody tr:nth-child(even) {
+  background: #f5f8f3;
+}
+
+.inferencia-table-note {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.inferencia-note {
+  margin-block: 1rem;
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--teal);
+  background: #edf3ee;
+}
+
+.inferencia-note summary {
+  color: var(--link);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inferencia-note h3 {
+  margin-top: 0;
+}
+
+.inferencia-note summary + p {
+  margin-top: 0.8rem;
+}
+
+.inferencia-note p:last-child,
+.inferencia-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.inferencia-formula {
+  margin-block: 1rem 1.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: #fff;
+  font: 1.12rem/1.6 "Cambria Math", var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.inferencia-formula sub,
+.inferencia-formula sup {
+  line-height: 0;
+}
+
+.inferencia-applications {
+  padding-inline-start: 1.2rem;
+  margin-block: 0 1.4rem;
+}
+
+.inferencia-applications li + li {
+  margin-top: 0.65rem;
+}
+
+.inferencia-workbench {
+  margin-block: 1.35rem 1.5rem;
+  padding: clamp(0.8rem, 3vw, 1.65rem);
+  border: 1px solid var(--ash);
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.inferencia-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  align-items: start;
+  gap: 0.8rem 1.05rem;
+  padding: clamp(0.75rem, 2.5vw, 1.05rem);
+  border-radius: 0.6rem;
+  background: var(--linen);
+}
+
+.inferencia-controls label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.inferencia-controls output {
+  margin-inline-start: 0.2rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--lemon);
+  font-variant-numeric: tabular-nums;
+}
+
+.inferencia-controls input,
+.inferencia-controls select {
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  border: 1px solid #64807a;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--charcoal);
+  padding-inline: 0.55rem;
+  font: inherit;
+}
+
+.inferencia-controls input[type="range"] {
+  min-height: 1.55rem;
+  padding: 0;
+  accent-color: var(--link);
+}
+
+.inferencia-range-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.inferencia-controls .inferencia-action {
+  margin-top: 1.75rem;
+}
+
+.inferencia-run-summary {
+  margin: 1rem 0 0.8rem;
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 3px solid var(--teal);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.inferencia-charts,
+.inferencia-result-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.inferencia-chart {
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  background: #fcfdfa;
+}
+
+.inferencia-chart h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.inferencia-chart canvas {
+  display: block;
+  width: 100%;
+  height: clamp(12.5rem, 29vw, 16rem);
+}
+
+.inferencia-component-table {
+  margin-top: 1.25rem;
+}
+
+.inferencia-result-tables {
+  margin-top: 0.8rem;
+}
+
+.inferencia-table-scroll {
+  max-height: 18rem;
+  overflow: auto;
+  background: #fff;
+}
+
+.inferencia-table-scroll caption {
+  padding: 0.55rem;
+}
+
+.inferencia-table-scroll thead {
+  position: sticky;
+  top: 0;
+}
+
+.inferencia-example {
+  padding: 0.9rem 1rem;
+  border-radius: 0.45rem;
+  background: #f6f3d7;
+}
+
+.inferencia-command {
+  overflow-wrap: anywhere;
+}
+
+.inferencia-source-links {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+@media (max-width: 58rem) {
+  .inferencia-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inferencia-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 43rem) {
+  .inferencia-hero,
+  .inferencia-charts,
+  .inferencia-result-tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inferencia-source-links {
+    display: grid;
+    gap: 0.55rem;
+  }
+}
+
+@media (max-width: 31rem) {
+  .inferencia-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inferencia-controls .inferencia-action {
+    margin-top: 0;
+  }
+
+  .inferencia-table th,
+  .inferencia-table td {
+    padding-inline: 0.35rem;
+    font-size: 0.825rem;
+  }
+
+  .inferencia-workbench .inferencia-note {
+    padding-inline: 0.55rem;
+  }
+}
