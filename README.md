@@ -1,6 +1,6 @@
 # Matemáticas aplicadas · Miguel Cubero Gómez
 
-Portafolio en español de los trabajos de Matemáticas de la Universidad de Valladolid. [Abrir la portada](./index.html).
+Portafolio en español de los trabajos de Matemáticas de la Universidad de Valladolid. El buscador admite consultas como «Kepler» o «¿Cuántas personas participaron en el estudio del sueño?». Cuando reconoce una pregunta, enlaza la respuesta con la sección del estudio que la justifica. [Sitio publicado en GitHub Pages](https://miguelcuberogomez.github.io/MisProyectos/).
 
 | Estudio | Material |
 | --- | --- |
